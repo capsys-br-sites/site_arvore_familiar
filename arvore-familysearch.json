@@ -194,7 +194,7 @@
       "id": "PXNM-JNQ",
       "name": "Izaltina marques de sousa",
       "sex": "Masculino",
-      "datesOrStatus": "1947–Falecido",
+      "datesOrStatus": "1947–Viva",
       "singleName": false,
       "noSpouseListed": true,
       "flags": [
@@ -205,7 +205,7 @@
       "generation": 2,
       "birthYear": "1947",
       "deathYear": "",
-      "isLiving": false
+      "isLiving": true
     },
     {
       "id": "PXF1-TSX",
