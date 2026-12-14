@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Árvore Genealógica — Daniel Douglas Melo Gomes Neto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f5f3ee;
+      --bg-surface: #ffffff;
+      --bg-subtle: #faf8f5;
+      --bg-nav: rgba(255, 255, 255, 0.92);
+
+      --ink-950: #111917;
+      --ink-800: #24332f;
+      --ink-600: #52635e;
+      --ink-400: #879691;
+
+      --emerald-950: #0c241e;
+      --emerald-800: #164438;
+      --emerald-600: #1f6b57;
+      --emerald-100: #e3f1ec;
+
+      --male-bg: #f0f6fc;
+      --male-border: #2563eb;
+      --male-pill-bg: #dbeafe;
+      --male-pill-ink: #1e40af;
+
+      --female-bg: #fdf2f6;
+      --female-border: #db2777;
+      --female-pill-bg: #fce7f3;
+      --female-pill-ink: #9d174d;
+
+      --gold-bg: #fffbeb;
+      --gold-border: #d97706;
+      --gold-pill-bg: #fef3c7;
+      --gold-pill-ink: #92400e;
+
+      --border-light: #e5e0d5;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      --shadow-xs: 0 1px 2px rgba(17, 25, 23, 0.04);
+      --shadow-sm: 0 4px 12px -2px rgba(17, 25, 23, 0.06);
+      --shadow-lg: 0 18px 40px -12px rgba(12, 36, 30, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-950);
+      line-height: 1.45;
+      padding-bottom: 84px; /* Espaço para navegação inferior no mobile */
+    }
+
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 32px;
+      }
+      .app-shell {
+        padding: 28px 28px 40px;
+      }
+    }
+
+    /* ================= HERO COMPACTO & MOBILE-FIRST ================= */
+    .hero {
+      background: linear-gradient(145deg, var(--emerald-950) 0%, var(--emerald-800) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 20px 20px 22px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 28px 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 22px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #9be0ca;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(1.75rem, 4.5vw, 2.55rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      font-size: 0.84rem;
+      color: #cde0d9;
+      margin-top: 6px;
+      max-width: 620px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .file-chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: #fde68a;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-print {
+      appearance: none;
+      border: none;
+      background: #f59e0b;
+      color: #181102;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    /* ================= MÉTRICAS EM CARROSSEL / GRID 2X2 MOBILE ================= */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+    }
+
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .metric-card.gold {
+      background: var(--gold-bg);
+      border-color: #f3d27a;
+    }
+
+    .metric-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-600);
+    }
+
+    .metric-val {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.85rem;
+      line-height: 1.05;
+      color: var(--ink-950);
+      margin-top: 3px;
+    }
+
+    /* ================= BARRA DE BUSCA & FILTROS DESLIZÁVEIS ================= */
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 900px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+      }
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-field input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink-950);
+      outline: none;
+    }
+
+    .search-field input:focus {
+      border-color: var(--emerald-600);
+      background: #ffffff;
+    }
+
+    .search-field::before {
+      content: "🔎";
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+    }
+
+    .filter-scroller {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--ink-800);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--emerald-950);
+      border-color: var(--emerald-950);
+      color: #ffffff;
+    }
+
+    /* ================= SELETOR DE MODOS DE VISUALIZAÇÃO ================= */
+    .desktop-tabs {
+      display: none;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-tabs {
+        display: flex;
+      }
+    }
+
+    .d-tab {
+      appearance: none;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--ink-800);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.15s ease;
+    }
+
+    .d-tab:hover {
+      border-color: var(--emerald-600);
+      background: var(--emerald-100);
+    }
+
+    .d-tab.active {
+      background: var(--emerald-800);
+      border-color: var(--emerald-800);
+      color: #ffffff;
+    }
+
+    /* Barra de navegação inferior fixa no Mobile */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bottom-nav {
+        display: none;
+      }
+    }
+
+    .m-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-600);
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .m-tab .ico {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .m-tab.active {
+      color: var(--emerald-800);
+      background: var(--emerald-100);
+    }
+
+    /* ================= ÁREA DO CONTEÚDO ================= */
+    .content-sheet {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .content-sheet {
+        padding: 28px 30px;
+      }
+    }
+
+    .sheet-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .sheet-header h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .sheet-header p {
+      font-size: 0.82rem;
+      color: var(--ink-600);
+      margin-top: 2px;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .leg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--ink-800);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    .dot.m { background: var(--male-border); }
+    .dot.f { background: var(--female-border); }
+    .dot.g { background: var(--gold-border); }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* ================= ESTILOS DE DESTAQUE ================= */
+    .is-highlighted {
+      background: var(--gold-bg) !important;
+      border-color: var(--gold-border) !important;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.14) !important;
+    }
+
+    .flag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: var(--gold-pill-bg);
+      color: var(--gold-pill-ink);
+      border: 1px solid #fcd34d;
+    }
+
+    /* ================= MODO 1 (PADRÃO MOBILE): FEED / CARTÕES EXPANSÍVEIS ================= */
+    .mobile-cards-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .mobile-cards-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .mobile-cards-list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .m-card {
+      border: 1px solid var(--border-light);
+      border-left-width: 5px;
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.15s ease;
+      break-inside: avoid;
+    }
+
+    .m-card.male {
+      background: var(--male-bg);
+      border-left-color: var(--male-border);
+    }
+
+    .m-card.female {
+      background: var(--female-bg);
+      border-left-color: var(--female-border);
+    }
+
+    .m-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .m-card-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-950);
+      line-height: 1.28;
+    }
+
+    .id-link {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: var(--ink-800);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .m-card-info {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: var(--ink-600);
+    }
+
+    .sex-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .sex-tag.m { background: var(--male-pill-bg); color: var(--male-pill-ink); }
+    .sex-tag.f { background: var(--female-pill-bg); color: var(--female-pill-ink); }
+
+    /* ================= MODO 2: ÁRVORE VERTICAL MOBILE (ACCORDION / PEDIGREE) ================= */
+    .vertical-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .v-branch {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .v-branch-head {
+      padding: 12px 15px;
+      background: var(--emerald-950);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .v-branch-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .v-step {
+      position: relative;
+      padding-left: calc(var(--depth, 0) * 16px);
+    }
+
+    .v-node {
+      border: 1px solid var(--border-light);
+      border-left-width: 4px;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .v-node.male { background: var(--male-bg); border-left-color: var(--male-border); }
+    .v-node.female { background: var(--female-bg); border-left-color: var(--female-border); }
+
+    .v-rel {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-600);
+      display: block;
+    }
+
+    .v-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-950);
+    }
+
+    .v-dates {
+      font-size: 0.74rem;
+      color: var(--ink-600);
+    }
+
+    /* ================= MODO 3: LINHA DO TEMPO CRONOLÓGICA ================= */
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border-light);
+    }
+
+    .tl-item {
+      position: relative;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -19px;
+      top: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald-600);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--emerald-600);
+    }
+
+    .tl-year {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    /* ================= MODO 4: POR SOBRENOME / CLÃ ================= */
+    .clan-section {
+      margin-bottom: 22px;
+      break-inside: avoid;
+    }
+
+    .clan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--emerald-800);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+    }
+
+    .clan-header h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+
+    .clan-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+    }
+
+    /* ================= MODO 5: DIAGRAMA CLÁSSICO HORIZONTAL ================= */
+    .h-tree-scroll {
+      overflow-x: auto;
+      padding: 8px 0 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .h-tree {
+      min-width: max-content;
+      display: flex;
+      justify-content: center;
+    }
+
+    .h-tree ul {
+      position: relative;
+      padding-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .h-tree li {
+      position: relative;
+      list-style: none;
+      float: left;
+      text-align: center;
+      padding: 22px 6px 0;
+    }
+
+    .h-tree li::before, .h-tree li::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 50%;
+      width: 50%;
+      height: 22px;
+      border-top: 2px solid #cbd5e1;
+    }
+
+    .h-tree li::after {
+      right: auto;
+      left: 50%;
+      border-left: 2px solid #cbd5e1;
+    }
+
+    .h-tree li:only-child::before, .h-tree li:only-child::after { display: none; }
+    .h-tree li:only-child { padding-top: 0; }
+    .h-tree li:first-child::before, .h-tree li:last-child::after { border: 0 none; }
+    .h-tree li:last-child::before { border-right: 2px solid #cbd5e1; border-top-right-radius: 8px; }
+    .h-tree li:first-child::after { border-top-left-radius: 8px; }
+    .h-tree ul ul::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 0;
+      height: 22px;
+      border-left: 2px solid #cbd5e1;
+    }
+
+    .h-node {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 126px;
+      max-width: 168px;
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: #ffffff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .h-node.male { background: var(--male-bg); border-color: var(--male-border); }
+    .h-node.female { background: var(--female-bg); border-color: var(--female-border); }
+    .h-node.root { border-width: 2.5px; max-width: 240px; padding: 12px 16px; }
+
+    /* ================= MODO 6: TABELA RESPONSIVA ================= */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 620px;
+    }
+
+    th {
+      background: var(--emerald-950);
+      color: #ffffff;
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    tr:nth-child(even) td {
+      background: var(--bg-subtle);
+    }
+
+    tr.hl-row td {
+      background: var(--gold-bg);
+    }
+
+    /* ================= IMPRESSÃO / PDF ================= */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .app-shell {
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .toolbar, .desktop-tabs, .mobile-bottom-nav, .btn-print {
+        display: none !important;
+      }
+
+      .hero {
+        padding: 14px 18px;
+        margin-bottom: 12px;
+        box-shadow: none;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+        margin-bottom: 12px;
+      }
+
+      .content-sheet {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+
+      .mobile-cards-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+      }
+
+      .h-tree {
+        zoom: 0.68;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CABEÇALHO -->
+    <header class="hero">
+      <div>
+        <div class="hero-badge">✦ Atlas Genealógico • Mobile &amp; PDF</div>
+        <h1>Daniel Douglas Melo Gomes Neto</h1>
+        <p>Visualização responsiva conectada diretamente ao arquivo <strong>arvore-familysearch.csv</strong> da pasta.</p>
+        <div class="hero-meta-row">
+          <span class="file-chip" id="csv-status">📄 arvore-familysearch.csv • Carregando...</span>
+          <button type="button" class="btn-print" onclick="window.print()">
+            🖨️ Imprimir / PDF
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- RESUMO RÁPIDO (2x2 no Mobile, 4x1 no Desktop) -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-title">Total na Árvore</div>
+        <div class="metric-val" id="stat-total">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-title">Homens / Mulheres</div>
+        <div class="metric-val" id="stat-sex">0 / 0</div>
+      </div>
+      <div class="metric-card gold">
+        <div class="metric-title">Sem Cônjuge</div>
+        <div class="metric-val" id="stat-nospouse">0</div>
+      </div>
+      <div class="metric-card gold">
+        <div class="metric-title">Nome Simples</div>
+        <div class="metric-val" id="stat-single">0</div>
+      </div>
+    </section>
+
+    <!-- BUSCA + FILTROS RÁPIDOS -->
+    <section class="toolbar">
+      <div class="search-field">
+        <input type="text" id="search-box" placeholder="Buscar nome, sobrenome, ano ou ID..." />
+      </div>
+      <div class="filter-scroller" id="filter-bar">
+        <button type="button" class="filter-chip active" data-filter="all">Todos</button>
+        <button type="button" class="filter-chip" data-filter="special">★ Destaques</button>
+        <button type="button" class="filter-chip" data-filter="nospouse">Sem Cônjuge</button>
+        <button type="button" class="filter-chip" data-filter="singlename">Nome Simples</button>
+        <button type="button" class="filter-chip" data-filter="alive">Vivos</button>
+        <button type="button" class="filter-chip" data-filter="male">Homens</button>
+        <button type="button" class="filter-chip" data-filter="female">Mulheres</button>
+      </div>
+    </section>
+
+    <!-- ABAS NO DESKTOP -->
+<nav class="desktop-tabs" id="desktop-nav">
+        <button type="button" class="d-tab active" data-view="view-vtree">🌿 Linhagem Vertical</button>
+
+      <button type="button" class="d-tab" data-view="view-feed">📱 Cartões Mobile</button>
+      <button type="button" class="d-tab" data-view="view-timeline">⏳ Linha do Tempo</button>
+      <button type="button" class="d-tab" data-view="view-clans">🏛️ Por Sobrenome</button>
+      <button type="button" class="d-tab" data-view="view-htree">🌳 Árvore Diagrama</button>
+      <button type="button" class="d-tab" data-view="view-table">📋 Tabela</button>
+    </nav>
+
+    <!-- FOLHA DE CONTEÚDO -->
+    <main class="content-sheet">
+     <div class="sheet-header">
+        <div>
+          <h2 id="view-title">Linhagem Vertical por Ramo</h2>
+          <p id="view-desc">Hierarquia vertical por ramo familiar</p>
+        </div>
+        <div class="legend-bar">
+          <span class="leg-badge"><span class="dot m"></span> Masculino</span>
+          <span class="leg-badge"><span class="dot f"></span> Feminino</span>
+          <span class="leg-badge"><span class="dot g"></span> Sem cônjuge / Nome simples</span>
+        </div>
+      </div>
+
+ <!-- MODO 1: CARTÕES MOBILE-FIRST -->
+      <section id="view-feed" class="view-panel">
+        <div class="mobile-cards-list" id="feed-container"></div>
+      </section>
+
+      <!-- MODO 2 (PADRÃO): LINHAGEM VERTICAL -->
+      <section id="view-vtree" class="view-panel active">
+        <div class="vertical-tree" id="vtree-container"></div>
+      </section>
+
+      <!-- MODO 3: LINHA DO TEMPO CRONOLÓGICA -->
+      <section id="view-timeline" class="view-panel">
+        <div class="timeline" id="timeline-container"></div>
+      </section>
+<nav class="mobile-bottom-nav" id="mobile-nav">
+      <!-- MODO 4: POR SOBRENOME / RAMO -->
+      <section id="view-clans" class="view-panel">
+        <div id="clans-container"></div>
+      </section>
+
+      <!-- MODO 5: ÁRVORE CLÁSSICA HORIZONTAL -->
+      <section id="view-htree" class="view-panel">
+        <div class="h-tree-scroll">
+          <div class="h-tree" id="htree-container"></div>
+        </div>
+      </section>
+
+      <!-- MODO 6: TABELA -->
+      <section id="view-table" class="view-panel">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>Sexo</th>
+                <th>Datas / Status</th>
+                <th>Destaque</th>
+                <th>ID</th>
+              </tr>
+            </thead>
+            <tbody id="table-container"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- NAVEGAÇÃO INFERIOR FIXA PARA MOBILE -->
+<nav class="mobile-bottom-nav" id="mobile-nav">
+    <button type="button" class="m-tab" data-view="view-feed">
+      <span class="ico">📱</span><span>Cartões</span>
+    </button>
+    <button type="button" class="m-tab active" data-view="view-vtree">
+      <span class="ico">🌿</span><span>Linhagem</span>
+    </button>
+    <button type="button" class="m-tab" data-view="view-timeline">
+      <span class="ico">⏳</span><span>Épocas</span>
+    </button>
+    <button type="button" class="m-tab" data-view="view-clans">
+      <span class="ico">🏛️</span><span>Famílias</span>
+    </button>
+    <button type="button" class="m-tab" data-view="view-htree">
+      <span class="ico">🌳</span><span>Árvore</span>
+    </button>
+    <button type="button" class="m-tab" data-view="view-table">
+      <span class="ico">📋</span><span>Tabela</span>
+    </button>
+  </nav>
+
+  <!-- FALLBACK EMBUTIDO DO CSV -->
+  <script id="fallback-csv" type="text/plain"></script>
+
+  <script>
+    const CSV_FILE = 'arvore-familysearch.csv';
+    let records = [];
+    let activeFilter = 'all';
+    let searchTerm = '';
+
+    function parseCSV(text) {
+      const clean = String(text || '').replace(/^﻿/, '').trim();
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let quoted = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+
+        if (ch === '"' && quoted && next === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          quoted = !quoted;
+        } else if (ch === ',' && !quoted) {
+          row.push(cell.trim());
+          cell = '';
+        } else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !quoted) {
+          if (ch === '\r') i++;
+          row.push(cell.trim());
+          rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim());
+
+      return rows.slice(1)
+        .filter(r => r.some(c => c !== ''))
+        .map(r => {
+          const obj = {};
+          headers.forEach((h, i) => { obj[h] = r[i] ?? ''; });
+
+          const name = (obj.name || 'Sem nome').trim();
+          const words = name.split(/\s+/).filter(Boolean);
+          const singleName = String(obj.singleName).toLowerCase() === 'true' || words.length <= 1;
+          const noSpouseListed = String(obj.noSpouseListed).toLowerCase() === 'true';
+
+          const flags = [];
+          if (singleName) flags.push('Nome simples');
+          if (noSpouseListed) flags.push('Sem cônjuge listado');
+
+          const yearMatch = (obj.datesOrStatus || '').match(/(\d{4})/);
+          const sortYear = yearMatch ? parseInt(yearMatch[1], 10) : 9999;
+
+          return {
+            id: (obj.id || '').trim(),
+            name,
+            sex: (obj.sex || 'Não informado').trim(),
+            datesOrStatus: (obj.datesOrStatus || '').trim(),
+            singleName,
+            noSpouseListed,
+            isSpecial: singleName || noSpouseListed,
+            flags,
+            sortYear,
+            url: (obj.url || '').trim()
+          };
+        });
+    }
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function filteredRecords() {
+      return records.filter(p => {
+        if (activeFilter === 'special' && !p.isSpecial) return false;
+        if (activeFilter === 'nospouse' && !p.noSpouseListed) return false;
+        if (activeFilter === 'singlename' && !p.singleName) return false;
+        if (activeFilter === 'alive' && !/viv[oa]/i.test(p.datesOrStatus)) return false;
+        if (activeFilter === 'male' && !p.sex.toLowerCase().startsWith('m')) return false;
+        if (activeFilter === 'female' && !p.sex.toLowerCase().startsWith('f')) return false;
+
+        if (searchTerm) {
+          const hay = `${p.name} ${p.id} ${p.datesOrStatus} ${p.flags.join(' ')}`.toLowerCase();
+          if (!hay.includes(searchTerm)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderMetrics() {
+      const total = records.length;
+      const males = records.filter(p => p.sex.toLowerCase().startsWith('m')).length;
+      const females = records.filter(p => p.sex.toLowerCase().startsWith('f')).length;
+      const noSpouse = records.filter(p => p.noSpouseListed).length;
+      const single = records.filter(p => p.singleName).length;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-sex').textContent = `${males} / ${females}`;
+      document.getElementById('stat-nospouse').textContent = noSpouse;
+      document.getElementById('stat-single').textContent = single;
+    }
+
+    function buildCardHTML(p) {
+      const isM = p.sex.toLowerCase().startsWith('m');
+      const sexCls = isM ? 'male' : 'female';
+      const specCls = p.isSpecial ? 'is-highlighted' : '';
+      const flagBadge = p.flags.length
+        ? `<div class="flag-pill">★ ${esc(p.flags.join(' • '))}</div>`
+        : '';
+      const idEl = p.url
+        ? `<a class="id-link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.id)}</a>`
+        : `<span class="id-link">${esc(p.id)}</span>`;
+
+      return `
+        <article class="m-card ${sexCls} ${specCls}">
+          <div class="m-card-top">
+            <div>
+              <div class="m-card-name">${esc(p.name)}</div>
+              ${flagBadge}
+            </div>
+            ${idEl}
+          </div>
+          <div class="m-card-info">
+            <span class="sex-tag ${isM ? 'm' : 'f'}">${esc(p.sex)}</span>
+            <span>${esc(p.datesOrStatus || 'Sem data')}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeed(list) {
+      const el = document.getElementById('feed-container');
+      el.innerHTML = list.length
+        ? list.map(buildCardHTML).join('')
+        : '<p style="color:var(--ink-600)">Nenhum registro encontrado para este filtro.</p>';
+    }
+
+    function renderVerticalTree() {
+      const lineages = [
+        {
+          title: 'Lado Paterno — Família Gomes & Lopes',
+          steps: [
+            { id: 'G7LX-J3J', rel: 'Titular', depth: 0 },
+            { id: 'PXZN-HH6', rel: 'Pai', depth: 1 },
+            { id: 'PXZN-LB2', rel: 'Avô Paterno', depth: 2 },
+            { id: 'PXZG-JX3', rel: 'Bisavô Paterno', depth: 3 },
+            { id: 'PXZN-DLL', rel: 'Avó Paterna', depth: 2 },
+            { id: 'PXZJ-VNF', rel: 'Bisavô Paterno (Lopes)', depth: 3 },
+            { id: 'PXZJ-CZ1', rel: 'Bisavó Paterna (Lopes)', depth: 3 }
+          ]
+        },
+        {
+          title: 'Lado Materno (Ramo Avô) — Vieira de Melo & Moura',
+          steps: [
+            { id: 'PXZN-P1D', rel: 'Mãe', depth: 0 },
+            { id: 'G6SJ-DLJ', rel: 'Avô Materno', depth: 1 },
+            { id: 'GFY2-JSG', rel: 'Bisavô', depth: 2 },
+            { id: 'GFY2-LXN', rel: 'Trisavô', depth: 3 },
+            { id: 'GDZT-HJW', rel: 'Tetravô (Melo)', depth: 4 },
+            { id: 'GDZT-WXV', rel: 'Pentavô (Mello)', depth: 5 },
+            { id: 'GDZT-71Q', rel: 'Hexavô (Mello)', depth: 6 },
+            { id: 'GDZT-CQZ', rel: 'Pentavó (Mello)', depth: 5 },
+            { id: 'GF1L-ZJK', rel: 'Tetravó (Moura)', depth: 4 },
+            { id: 'PWCZ-DF6', rel: 'Pentavô (Abreu)', depth: 5 },
+            { id: 'PWCZ-4NV', rel: 'Hexavô (Abreu)', depth: 6 },
+            { id: 'GF1G-XVK', rel: 'Pentavó (Moura)', depth: 5 },
+            { id: 'GF12-VPW', rel: 'Trisavó (Moura)', depth: 3 },
+            { id: 'GF12-579', rel: 'Tetravô (Gomes)', depth: 4 },
+            { id: 'GF1L-MSH', rel: 'Tetravó (Moura)', depth: 4 },
+            { id: 'GF1L-SCW', rel: 'Pentavô (Souza)', depth: 5 },
+            { id: 'GF12-R5T', rel: 'Pentavó (Moura)', depth: 5 },
+            { id: 'GDZT-QR2', rel: 'Bisavó (Guimarães)', depth: 2 }
+          ]
+        },
+        {
+          title: 'Lado Materno (Ramo Avó) — Souza & Cândido da Rosa',
+          steps: [
+            { id: 'PXZN-8SJ', rel: 'Avó Materna', depth: 0 },
+            { id: 'PXZJ-3B9', rel: 'Bisavô (Souza)', depth: 1 },
+            { id: 'P4RZ-PY6', rel: 'Trisavô', depth: 2 },
+            { id: 'P4RZ-3SH', rel: 'Trisavó (Sousa)', depth: 2 },
+            { id: 'PXZJ-SRN', rel: 'Bisavó (Rosa)', depth: 1 },
+            { id: 'GMM4-826', rel: 'Trisavô (Rosa)', depth: 2 },
+            { id: 'PXF1-VHY', rel: 'Tetravô', depth: 3 },
+            { id: 'GMM4-WWS', rel: 'Trisavó (Jesus)', depth: 2 },
+            { id: 'PXNM-7RR', rel: 'Tetravó', depth: 3 }
+          ]
+        }
+      ];
+
+      document.getElementById('vtree-container').innerHTML = lineages.map(branch => `
+        <div class="v-branch">
+          <div class="v-branch-head">
+            <span>${esc(branch.title)}</span>
+            <span>${branch.steps.length}</span>
+          </div>
+          <div class="v-branch-body">
+            ${branch.steps.map(st => {
+              const p = records.find(r => r.id === st.id);
+              if (!p) return '';
+              const sexCls = p.sex.toLowerCase().startsWith('m') ? 'male' : 'female';
+              const hlCls = (p.isSpecial && p.id !== 'G7LX-J3J') ? 'is-highlighted' : '';
+              const flag = (p.flags.length && p.id !== 'G7LX-J3J')
+                ? `<div class="flag-pill">★ ${esc(p.flags.join(' • '))}</div>` : '';
+              return `
+                <div class="v-step" style="--depth:${st.depth}">
+                  <div class="v-node ${sexCls} ${hlCls}">
+                    <div>
+                      <span class="v-rel">${esc(st.rel)}</span>
+                      <div class="v-name">${esc(p.name)}</div>
+                      <div class="v-dates">${esc(p.datesOrStatus)}</div>
+                      ${flag}
+                    </div>
+                    <span class="id-link">${esc(p.id)}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTimeline(list) {
+      const sorted = [...list].sort((a, b) => a.sortYear - b.sortYear);
+      document.getElementById('timeline-container').innerHTML = sorted.map(p => `
+        <div class="tl-item">
+          <span class="tl-year">${p.sortYear !== 9999 ? p.sortYear : 'Sem ano exato'}</span>
+          ${buildCardHTML(p)}
+        </div>
+      `).join('');
+    }
+
+    function renderClans(list) {
+      const groups = new Map();
+      list.forEach(p => {
+        const norm = p.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        let clan = 'Outros Registros';
+        if (p.singleName) clan = '★ Nomes Simples (Sem Sobrenome)';
+        else if (norm.includes('melo') || norm.includes('mello')) clan = 'Vieira de Melo / Mello';
+        else if (norm.includes('souza') || norm.includes('sousa')) clan = 'Marques de Souza / Sousa';
+        else if (norm.includes('rosa')) clan = 'Cândido da Rosa';
+        else if (norm.includes('gomes')) clan = 'Gomes';
+        else if (norm.includes('lopes')) clan = 'Lopes';
+        else if (norm.includes('moura')) clan = 'Maria de Moura';
+        else if (norm.includes('abreu')) clan = 'Abreu';
+
+        if (!groups.has(clan)) groups.set(clan, []);
+        groups.get(clan).push(p);
+      });
+
+      document.getElementById('clans-container').innerHTML = Array.from(groups.entries()).map(([title, members]) => `
+        <div class="clan-section">
+          <div class="clan-header">
+            <h3>${esc(title)}</h3>
+            <span class="clan-badge">${members.length}</span>
+          </div>
+          <div class="mobile-cards-list">
+            ${members.map(buildCardHTML).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function hNode(id, fallback, role, extra = '') {
+      const p = records.find(x => x.id === id) || { id, name: fallback, sex: 'Masculino', datesOrStatus: '', isSpecial: false, flags: [] };
+      const sexCls = p.sex.toLowerCase().startsWith('m') ? 'male' : 'female';
+      const hlCls = (p.isSpecial && id !== 'G7LX-J3J') ? 'is-highlighted' : '';
+      const flag = (p.flags.length && id !== 'G7LX-J3J') ? `<span class="flag-pill">${esc(p.flags.join(' • '))}</span>` : '';
+      return `
+        <div class="h-node ${sexCls} ${hlCls} ${extra}">
+          <span class="v-rel">${esc(role)}</span>
+          <span class="v-name" style="font-size:0.78rem">${esc(p.name)}</span>
+          <span class="v-dates" style="font-size:0.68rem">${esc(p.datesOrStatus)}</span>
+          <span class="id-link" style="margin-top:4px;font-size:0.62rem">${esc(p.id)}</span>
+          ${flag}
+        </div>
+      `;
+    }
+
+    function renderHorizontalTree() {
+      document.getElementById('htree-container').innerHTML = `
+        <ul>
+          <li>
+            ${hNode('G7LX-J3J', 'Daniel Douglas Melo Gomes Neto', 'Titular', 'root')}
+            <ul>
+              <li>
+                ${hNode('PXZN-HH6', 'Decivaldo Lopes Gomes', 'Pai')}
+                <ul>
+                  <li>
+                    ${hNode('PXZN-LB2', 'DANIEL BRITO GOMES', 'Avô Paterno')}
+                    <ul><li>${hNode('PXZG-JX3', 'Maximinio Gomes', 'Bisavô')}</li></ul>
+                  </li>
+                  <li>
+                    ${hNode('PXZN-DLL', 'EROTIDES LOPES GOMES', 'Avó Paterna')}
+                    <ul>
+                      <li>${hNode('PXZJ-VNF', 'Olavo Pereira Lopes', 'Bisavô')}</li>
+                      <li>${hNode('PXZJ-CZ1', 'Raimunda Vieira Lopes', 'Bisavó')}</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                ${hNode('PXZN-P1D', 'Ianivam Miriam de Melo', 'Mãe')}
+                <ul>
+                  <li>
+                    ${hNode('G6SJ-DLJ', 'Laurentino Vieira de Melo', 'Avô Materno')}
+                    <ul>
+                      <li>
+                        ${hNode('GFY2-JSG', 'João Vieira da Melo', 'Bisavô')}
+                        <ul>
+                          <li>
+                            ${hNode('GFY2-LXN', 'Victor Vieira de Melo', 'Trisavô')}
+                            <ul>
+                              <li>
+                                ${hNode('GDZT-HJW', 'Clemente Vieira de Melo', 'Tetravô')}
+                                <ul>
+                                  <li>
+                                    ${hNode('GDZT-WXV', 'Francisco Vieira De Mello', 'Pentavô')}
+                                    <ul><li>${hNode('GDZT-71Q', 'Aleardo Vieira De Mello', 'Hexavô')}</li></ul>
+                                  </li>
+                                  <li>${hNode('GDZT-CQZ', 'Ana Pedra Vieira De Mello', 'Pentavó')}</li>
+                                </ul>
+                              </li>
+                              <li>
+                                ${hNode('GF1L-ZJK', 'Gertrudes Maria de Moura', 'Tetravó')}
+                                <ul>
+                                  <li>
+                                    ${hNode('PWCZ-DF6', 'Barcelino José de Abreu', 'Pentavô')}
+                                    <ul><li>${hNode('PWCZ-4NV', 'Abreu', 'Hexavô')}</li></ul>
+                                  </li>
+                                  <li>${hNode('GF1G-XVK', 'Emerenciana Maria de Moura', 'Pentavó')}</li>
+                                </ul>
+                              </li>
+                            </ul>
+                          </li>
+                          <li>
+                            ${hNode('GF12-VPW', 'Domingas Maria de Moura', 'Trisavó')}
+                            <ul>
+                              <li>${hNode('GF12-579', 'José Viríssimo Gomes', 'Tetravô')}</li>
+                              <li>
+                                ${hNode('GF1L-MSH', 'Alexandrina Maria de Moura', 'Tetravó')}
+                                <ul>
+                                  <li>${hNode('GF1L-SCW', 'Jose Maria de Souza', 'Pentavô')}</li>
+                                  <li>${hNode('GF12-R5T', 'Ignês Maria de Moura', 'Pentavó')}</li>
+                                </ul>
+                              </li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+                      <li>${hNode('GDZT-QR2', 'Laurência Souza Guimarães', 'Bisavó')}</li>
+                    </ul>
+                  </li>
+                  <li>
+                    ${hNode('PXZN-8SJ', 'Flosina De Souza Melo', 'Avó Materna')}
+                    <ul>
+                      <li>
+                        ${hNode('PXZJ-3B9', 'José marques de souza', 'Bisavô')}
+                        <ul>
+                          <li>${hNode('P4RZ-PY6', 'Antônio', 'Trisavô')}</li>
+                          <li>${hNode('P4RZ-3SH', 'Benedita Emília de Sousa', 'Trisavó')}</li>
+                        </ul>
+                      </li>
+                      <li>
+                        ${hNode('PXZJ-SRN', 'Maria Rosa de Souza', 'Bisavó')}
+                        <ul>
+                          <li>
+                            ${hNode('GMM4-826', 'José Cândido da Rosa', 'Trisavô')}
+                            <ul><li>${hNode('PXF1-VHY', 'Franscio', 'Tetravô')}</li></ul>
+                          </li>
+                          <li>
+                            ${hNode('GMM4-WWS', 'Leocadia Maria de Jesus', 'Trisavó')}
+                            <ul><li>${hNode('PXNM-7RR', 'Jovelina', 'Tetravó')}</li></ul>
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      `;
+    }
+
+    function renderTable(list) {
+      document.getElementById('table-container').innerHTML = list.map((p, idx) => {
+        const isM = p.sex.toLowerCase().startsWith('m');
+        const flagHtml = p.flags.length ? `<span class="flag-pill">★ ${esc(p.flags.join(' • '))}</span>` : '—';
+        const idLink = p.url ? `<a class="id-link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.id)}</a>` : esc(p.id);
+        return `
+          <tr class="${p.isSpecial ? 'hl-row' : ''}">
+            <td>${idx + 1}</td>
+            <td><strong>${esc(p.name)}</strong></td>
+            <td><span class="sex-tag ${isM ? 'm' : 'f'}">${esc(p.sex)}</span></td>
+            <td>${esc(p.datesOrStatus || '—')}</td>
+            <td>${flagHtml}</td>
+            <td>${idLink}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function refreshAll() {
+      renderMetrics();
+      const list = filteredRecords();
+      renderFeed(list);
+      renderVerticalTree();
+      renderTimeline(list);
+      renderClans(list);
+      renderHorizontalTree();
+      renderTable(list);
+      document.getElementById('view-desc').textContent = `Exibindo ${list.length} de ${records.length} registros`;
+    }
+
+    async function initCSV() {
+      const statusEl = document.getElementById('csv-status');
+      try {
+        const response = await fetch(`./${CSV_FILE}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP error');
+        const text = await response.text();
+        const parsed = parseCSV(text);
+        if (!parsed.length) throw new Error('Empty CSV');
+        records = parsed;
+        statusEl.textContent = `📄 ${CSV_FILE} • ${records.length} registros`;
+      } catch (_) {
+        records = parseCSV(document.getElementById('fallback-csv').textContent);
+        statusEl.textContent = `📄 ${CSV_FILE} (local) • ${records.length} registros`;
+      }
+      refreshAll();
+    }
+
+    const viewLabels = {
+      'view-feed': 'Cartões Individuais (Mobile)',
+      'view-vtree': 'Linhagem Vertical por Ramo',
+      'view-timeline': 'Linha do Tempo Cronológica',
+      'view-clans': 'Agrupamento por Sobrenome',
+      'view-htree': 'Árvore em Diagrama',
+      'view-table': 'Tabela Completa'
+    };
+
+    function activateView(viewId) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+
+      document.getElementById('view-title').textContent = viewLabels[viewId] || 'Visualização';
+    }
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => activateView(btn.dataset.view));
+    });
+
+    document.querySelectorAll('#filter-bar .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filter-bar .filter-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        refreshAll();
+      });
+    });
+
+    document.getElementById('search-box').addEventListener('input', e => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      refreshAll();
+    });
+
+    initCSV();
+  </script>
+</body>
+</html>
