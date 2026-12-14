@@ -2,52 +2,62 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Árvore Genealógica — Daniel Douglas Melo Gomes Neto</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #f5f3ee;
+      --bg-page: #f4f1ea;
       --bg-surface: #ffffff;
-      --bg-subtle: #faf8f5;
+      --bg-subtle: #faf8f4;
+      --bg-muted: #efeae0;
       --bg-nav: rgba(255, 255, 255, 0.92);
 
-      --ink-950: #111917;
-      --ink-800: #24332f;
-      --ink-600: #52635e;
-      --ink-400: #879691;
+      --ink-950: #121c19;
+      --ink-800: #263530;
+      --ink-600: #556660;
+      --ink-400: #85948f;
 
-      --emerald-950: #0c241e;
-      --emerald-800: #164438;
-      --emerald-600: #1f6b57;
-      --emerald-100: #e3f1ec;
+      --emerald-950: #0d261f;
+      --emerald-900: #13382e;
+      --emerald-800: #184a3d;
+      --emerald-600: #216e5a;
+      --emerald-100: #e4f2ed;
+      --emerald-50: #f2f9f6;
 
-      --male-bg: #f0f6fc;
-      --male-border: #2563eb;
-      --male-pill-bg: #dbeafe;
-      --male-pill-ink: #1e40af;
+      --male-bg: #f4f8fd;
+      --male-border: #3b82f6;
+      --male-accent: #2563eb;
+      --male-pill-bg: #e0edff;
+      --male-pill-ink: #1d4ed8;
 
-      --female-bg: #fdf2f6;
-      --female-border: #db2777;
+      --female-bg: #fdf5f8;
+      --female-border: #ec4899;
+      --female-accent: #db2777;
       --female-pill-bg: #fce7f3;
-      --female-pill-ink: #9d174d;
+      --female-pill-ink: #be185d;
 
-      --gold-bg: #fffbeb;
+      --gold-bg: #fffbf0;
+      --gold-surface: #fef7e0;
       --gold-border: #d97706;
-      --gold-pill-bg: #fef3c7;
+      --gold-line: #f3d58d;
+      --gold-pill-bg: #fef0c7;
       --gold-pill-ink: #92400e;
 
-      --border-light: #e5e0d5;
-      --radius-xl: 22px;
+      --border-light: #e5dfd3;
+      --border-strong: #d4ccbc;
+
+      --radius-xl: 20px;
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
 
-      --shadow-xs: 0 1px 2px rgba(17, 25, 23, 0.04);
-      --shadow-sm: 0 4px 12px -2px rgba(17, 25, 23, 0.06);
-      --shadow-lg: 0 18px 40px -12px rgba(12, 36, 30, 0.14);
+      --shadow-xs: 0 1px 2px rgba(18, 28, 25, 0.04);
+      --shadow-sm: 0 6px 18px -6px rgba(18, 28, 25, 0.07), 0 1px 3px rgba(18, 28, 25, 0.04);
+      --shadow-md: 0 12px 28px -10px rgba(18, 28, 25, 0.11);
+      --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     *, *::before, *::after {
@@ -57,227 +67,262 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--bg-page);
+      background-image: radial-gradient(circle at 10% 0%, rgba(33, 110, 90, 0.05) 0%, transparent 45%),
+                        radial-gradient(circle at 90% 10%, rgba(217, 119, 6, 0.04) 0%, transparent 40%);
       color: var(--ink-950);
       line-height: 1.45;
-      padding-bottom: 84px; /* Espaço para navegação inferior no mobile */
+      min-height: 100dvh;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
     }
 
     .app-shell {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 14px 14px 24px;
+      padding: 12px 12px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 18px 20px 32px;
+      }
     }
 
     @media (min-width: 768px) {
       body {
-        padding-bottom: 32px;
+        padding-bottom: 40px;
       }
       .app-shell {
-        padding: 28px 28px 40px;
+        padding: 24px 28px 48px;
       }
     }
 
-    /* ================= HERO COMPACTO & MOBILE-FIRST ================= */
-    .hero {
-      background: linear-gradient(145deg, var(--emerald-950) 0%, var(--emerald-800) 100%);
-      color: #ffffff;
-      border-radius: var(--radius-xl);
-      padding: 20px 20px 22px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 768px) {
-      .hero {
-        padding: 28px 34px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        margin-bottom: 22px;
-      }
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: #9be0ca;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .hero h1 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(1.75rem, 4.5vw, 2.55rem);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-    }
-
-    .hero p {
-      font-size: 0.84rem;
-      color: #cde0d9;
-      margin-top: 6px;
-      max-width: 620px;
-    }
-
-    .hero-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .file-chip {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      color: #fde68a;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-    }
-
-    .btn-print {
-      appearance: none;
-      border: none;
-      background: #f59e0b;
-      color: #181102;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 800;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .btn-print:hover {
-      background: #fbbf24;
-      transform: translateY(-1px);
-    }
-
-    /* ================= MÉTRICAS EM CARROSSEL / GRID 2X2 MOBILE ================= */
+    /* ================= MÉTRICAS (TOPO DA PÁGINA) ================= */
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     @media (min-width: 768px) {
       .metrics-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 14px;
-        margin-bottom: 20px;
+        margin-bottom: 18px;
       }
     }
 
     .metric-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 13px 15px;
+      padding: 14px 15px;
       box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-card:active {
+      transform: scale(0.985);
     }
 
     .metric-card.gold {
-      background: var(--gold-bg);
-      border-color: #f3d27a;
+      background: linear-gradient(180deg, var(--gold-bg) 0%, #fff7e1 100%);
+      border-color: var(--gold-line);
+    }
+
+    .metric-card.is-selected {
+      border-color: var(--emerald-800);
+      box-shadow: 0 0 0 2px rgba(24, 74, 61, 0.14), var(--shadow-sm);
+    }
+
+    .metric-card.gold.is-selected {
+      border-color: var(--gold-border);
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.18), var(--shadow-sm);
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .metric-title {
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--ink-600);
+    }
+
+    .metric-card.gold .metric-title {
+      color: var(--gold-pill-ink);
+    }
+
+    .metric-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-subtle);
+      color: var(--emerald-800);
+      flex-shrink: 0;
+    }
+
+    .metric-card.gold .metric-ico {
+      background: rgba(217, 119, 6, 0.12);
+      color: var(--gold-pill-ink);
     }
 
     .metric-val {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.85rem;
-      line-height: 1.05;
+      font-size: clamp(1.85rem, 4.5vw, 2.25rem);
+      line-height: 1.02;
       color: var(--ink-950);
-      margin-top: 3px;
+      margin-top: 8px;
+      letter-spacing: -0.01em;
     }
 
-    /* ================= BARRA DE BUSCA & FILTROS DESLIZÁVEIS ================= */
+    .metric-sub {
+      font-size: 0.71rem;
+      color: var(--ink-400);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .metric-card.gold .metric-sub {
+      color: #a16207;
+    }
+
+    /* ================= BARRA DE BUSCA & FILTROS ================= */
     .toolbar {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       padding: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-xs);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 960px) {
       .toolbar {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: 14px 18px;
+        padding: 12px 16px;
+        gap: 14px;
+        margin-bottom: 16px;
       }
     }
 
     .search-field {
       position: relative;
       flex: 1;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-400);
+      pointer-events: none;
+      display: flex;
     }
 
     .search-field input {
       width: 100%;
-      padding: 10px 14px 10px 36px;
+      padding: 10px 38px 10px 40px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-light);
-      background: var(--bg-page);
+      background: var(--bg-subtle);
       font-family: inherit;
       font-size: 0.9rem;
       color: var(--ink-950);
       outline: none;
+      transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-field input::placeholder {
+      color: var(--ink-400);
     }
 
     .search-field input:focus {
       border-color: var(--emerald-600);
       background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(33, 110, 90, 0.1);
     }
 
-    .search-field::before {
-      content: "🔎";
+    .search-clear {
       position: absolute;
-      left: 11px;
+      right: 8px;
       top: 50%;
       transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      color: var(--ink-600);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
       font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: var(--border-strong);
+      color: var(--ink-950);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .filter-scroller {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 2px;
+      padding: 2px 1px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
     }
 
     .filter-scroller::-webkit-scrollbar {
@@ -293,76 +338,120 @@
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-muted);
     }
 
     .filter-chip.active {
       background: var(--emerald-950);
       border-color: var(--emerald-950);
       color: #ffffff;
+      box-shadow: 0 2px 8px rgba(13, 38, 31, 0.18);
     }
 
-    /* ================= SELETOR DE MODOS DE VISUALIZAÇÃO ================= */
-    .desktop-tabs {
+    /* ================= NAVEGAÇÃO DESKTOP ================= */
+    .desktop-nav-bar {
       display: none;
-      gap: 8px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     @media (min-width: 768px) {
-      .desktop-tabs {
+      .desktop-nav-bar {
         display: flex;
       }
     }
 
+    .desktop-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-light);
+      padding: 5px;
+      border-radius: 15px;
+      box-shadow: var(--shadow-xs);
+    }
+
     .d-tab {
       appearance: none;
-      border: 1px solid var(--border-light);
-      background: var(--bg-surface);
-      color: var(--ink-800);
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-600);
+      padding: 8px 13px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      box-shadow: var(--shadow-xs);
-      transition: all 0.15s ease;
+      transition: all var(--transition);
     }
 
     .d-tab:hover {
-      border-color: var(--emerald-600);
-      background: var(--emerald-100);
+      color: var(--ink-950);
+      background: var(--bg-subtle);
     }
 
     .d-tab.active {
-      background: var(--emerald-800);
-      border-color: var(--emerald-800);
+      background: var(--emerald-900);
       color: #ffffff;
+      box-shadow: 0 3px 10px rgba(13, 38, 31, 0.16);
     }
 
-    /* Barra de navegação inferior fixa no Mobile */
+    .btn-print {
+      appearance: none;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--ink-800);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-xs);
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .btn-print:hover {
+      border-color: var(--emerald-600);
+      color: var(--emerald-900);
+      background: var(--emerald-50);
+    }
+
+    /* ================= NAVEGAÇÃO INFERIOR MOBILE ================= */
     .mobile-bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 50;
+      z-index: 60;
       background: var(--bg-nav);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-light);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2px;
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 24px rgba(18, 28, 25, 0.08);
     }
 
     @media (min-width: 768px) {
@@ -377,65 +466,117 @@
       background: transparent;
       color: var(--ink-600);
       font-family: inherit;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 4px 2px;
-      border-radius: var(--radius-sm);
+      padding: 6px 2px;
+      min-height: 48px;
+      border-radius: 10px;
       cursor: pointer;
+      transition: background-color var(--transition), color var(--transition);
     }
 
-    .m-tab .ico {
-      font-size: 1.15rem;
-      line-height: 1;
+    .m-tab svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .m-tab span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .m-tab.active {
-      color: var(--emerald-800);
+      color: var(--emerald-900);
       background: var(--emerald-100);
     }
 
-    /* ================= ÁREA DO CONTEÚDO ================= */
+    /* ================= FOLHA DE CONTEÚDO ================= */
     .content-sheet {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-xl);
-      padding: 18px 16px;
+      padding: 16px 14px 20px;
       box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .content-sheet {
+        padding: 20px 20px 24px;
+      }
     }
 
     @media (min-width: 768px) {
       .content-sheet {
-        padding: 28px 30px;
+        padding: 26px 28px 30px;
       }
     }
 
     .sheet-header {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
       padding-bottom: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border-light);
+    }
+
+    @media (min-width: 768px) {
+      .sheet-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 20px;
+      }
+    }
+
+    .sheet-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .sheet-header h2 {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.65rem;
+      font-size: clamp(1.5rem, 4vw, 1.85rem);
       font-weight: 400;
-      line-height: 1.1;
+      line-height: 1.08;
+      color: var(--ink-950);
     }
 
     .sheet-header p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-600);
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+
+    .mobile-print-btn {
+      appearance: none;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--ink-800);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-print-btn {
+        display: none;
+      }
     }
 
     .legend-bar {
@@ -447,10 +588,10 @@
     .leg-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 9px;
+      font-weight: 600;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
@@ -458,12 +599,13 @@
     }
 
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
-    .dot.m { background: var(--male-border); }
-    .dot.f { background: var(--female-border); }
+    .dot.m { background: var(--male-accent); }
+    .dot.f { background: var(--female-accent); }
     .dot.g { background: var(--gold-border); }
 
     .view-panel {
@@ -472,13 +614,20 @@
 
     .view-panel.active {
       display: block;
+      animation: fadeUp 180ms ease;
     }
 
-    /* ================= ESTILOS DE DESTAQUE ================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= ESTADOS E DESTAQUES ================= */
     .is-highlighted {
       background: var(--gold-bg) !important;
-      border-color: var(--gold-border) !important;
-      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.14) !important;
+      border-color: var(--gold-line) !important;
+      border-left-color: var(--gold-border) !important;
+      box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.14) !important;
     }
 
     .flag-pill {
@@ -488,44 +637,133 @@
       margin-top: 6px;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.65rem;
-      font-weight: 800;
+      font-size: 0.66rem;
+      font-weight: 700;
       background: var(--gold-pill-bg);
       color: var(--gold-pill-ink);
-      border: 1px solid #fcd34d;
+      border: 1px solid #f7d58b;
     }
 
-    /* ================= MODO 1 (PADRÃO MOBILE): FEED / CARTÕES EXPANSÍVEIS ================= */
+    .id-link {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(18, 28, 25, 0.11);
+      color: var(--ink-800);
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+    }
+
+    a.id-link:hover {
+      border-color: var(--emerald-600);
+      color: var(--emerald-900);
+      background: #ffffff;
+    }
+
+    .sex-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .sex-tag.m { background: var(--male-pill-bg); color: var(--male-pill-ink); }
+    .sex-tag.f { background: var(--female-pill-bg); color: var(--female-pill-ink); }
+
+    .gen-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+    }
+
+    .spouse-line {
+      font-size: 0.74rem;
+      color: var(--ink-600);
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .spouse-line strong {
+      color: var(--ink-800);
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--ink-600);
+    }
+
+    .empty-state p {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .btn-reset {
+      appearance: none;
+      border: 1px solid var(--emerald-800);
+      background: var(--emerald-900);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ================= MODO 1: CARTÕES ================= */
     .mobile-cards-list {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
 
-    @media (min-width: 680px) {
+    @media (min-width: 640px) {
       .mobile-cards-list {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
       }
     }
 
     @media (min-width: 1080px) {
       .mobile-cards-list {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
       }
     }
 
     .m-card {
       border: 1px solid var(--border-light);
-      border-left-width: 5px;
+      border-left-width: 4px;
       border-radius: var(--radius-lg);
       padding: 14px 15px;
       background: var(--bg-surface);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: transform 0.15s ease;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform var(--transition), box-shadow var(--transition);
       break-inside: avoid;
+    }
+
+    .m-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
     }
 
     .m-card.male {
@@ -546,23 +784,11 @@
     }
 
     .m-card-name {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--ink-950);
-      line-height: 1.28;
-    }
-
-    .id-link {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      color: var(--ink-800);
-      text-decoration: none;
-      white-space: nowrap;
+      line-height: 1.3;
+      word-break: break-word;
     }
 
     .m-card-info {
@@ -570,20 +796,37 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--ink-600);
     }
 
-    .sex-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
+    /* ================= MODO 2: LINHAGEM VERTICAL ================= */
+    .vtree-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .sex-tag.m { background: var(--male-pill-bg); color: var(--male-pill-ink); }
-    .sex-tag.f { background: var(--female-pill-bg); color: var(--female-pill-ink); }
 
-    /* ================= MODO 2: ÁRVORE VERTICAL MOBILE (ACCORDION / PEDIGREE) ================= */
+    .vtree-ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--ink-800);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .vtree-ctrl-btn:hover {
+      background: var(--bg-muted);
+      border-color: var(--border-strong);
+    }
+
     .vertical-tree {
       display: flex;
       flex-direction: column;
@@ -598,27 +841,88 @@
     }
 
     .v-branch-head {
-      padding: 12px 15px;
-      background: var(--emerald-950);
+      width: 100%;
+      appearance: none;
+      border: none;
+      padding: 13px 15px;
+      background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-800) 100%);
       color: #ffffff;
+      font-family: inherit;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      text-align: left;
       cursor: pointer;
     }
 
+    .v-branch-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .v-branch-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .v-chevron {
+      width: 18px;
+      height: 18px;
+      transition: transform var(--transition);
+    }
+
+    .v-branch.collapsed .v-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .v-branch.collapsed .v-branch-body {
+      display: none;
+    }
+
     .v-branch-body {
-      padding: 12px;
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
+    @media (min-width: 640px) {
+      .v-branch-body {
+        padding: 14px 16px;
+      }
+    }
+
     .v-step {
       position: relative;
-      padding-left: calc(var(--depth, 0) * 16px);
+      --indent: 10px;
+      padding-left: calc(var(--depth, 0) * var(--indent));
+    }
+
+    @media (min-width: 640px) {
+      .v-step {
+        --indent: 22px;
+      }
+    }
+
+    .v-step[data-depth]:not([data-depth="0"])::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--depth, 0) * var(--indent) - (var(--indent) * 0.55));
+      top: 0;
+      bottom: 50%;
+      width: calc(var(--indent) * 0.45);
+      border-left: 1.5px solid var(--border-strong);
+      border-bottom: 1.5px solid var(--border-strong);
+      border-bottom-left-radius: 6px;
     }
 
     .v-node {
@@ -628,35 +932,62 @@
       padding: 10px 12px;
       background: #ffffff;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       gap: 8px;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    @media (min-width: 520px) {
+      .v-node {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
     }
 
     .v-node.male { background: var(--male-bg); border-left-color: var(--male-border); }
     .v-node.female { background: var(--female-bg); border-left-color: var(--female-border); }
+    .v-node.collateral { border-style: dashed; border-left-style: solid; }
+    .v-node.dimmed { opacity: 0.32; }
+
+    .vtree-ctrl-btn.active {
+      background: var(--emerald-900);
+      border-color: var(--emerald-900);
+      color: #ffffff;
+    }
 
     .v-rel {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--ink-600);
       display: block;
+      margin-bottom: 1px;
     }
 
     .v-name {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--ink-950);
+      line-height: 1.25;
+      word-break: break-word;
     }
 
     .v-dates {
       font-size: 0.74rem;
       color: var(--ink-600);
+      margin-top: 2px;
     }
 
-    /* ================= MODO 3: LINHA DO TEMPO CRONOLÓGICA ================= */
+    .v-node-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* ================= MODO 3: LINHA DO TEMPO ================= */
     .timeline {
       position: relative;
       padding-left: 22px;
@@ -669,21 +1000,34 @@
       content: "";
       position: absolute;
       left: 7px;
-      top: 6px;
-      bottom: 6px;
+      top: 10px;
+      bottom: 10px;
       width: 2px;
-      background: var(--border-light);
+      background: linear-gradient(180deg, var(--emerald-600) 0%, var(--border-light) 100%);
+      border-radius: 2px;
     }
 
     .tl-item {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    @media (min-width: 768px) {
+      .tl-item {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        align-items: start;
+        gap: 14px;
+      }
     }
 
     .tl-item::before {
       content: "";
       position: absolute;
       left: -19px;
-      top: 16px;
+      top: 10px;
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -696,9 +1040,13 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 0.74rem;
       font-weight: 700;
-      color: var(--emerald-800);
-      margin-bottom: 4px;
+      color: var(--emerald-900);
+      background: var(--emerald-100);
+      padding: 3px 9px;
+      border-radius: 999px;
       display: inline-block;
+      width: fit-content;
+      margin-top: 2px;
     }
 
     /* ================= MODO 4: POR SOBRENOME / CLÃ ================= */
@@ -707,12 +1055,18 @@
       break-inside: avoid;
     }
 
+    .clan-section:last-child {
+      margin-bottom: 0;
+    }
+
     .clan-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 10px 14px;
       background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
       border-left: 4px solid var(--emerald-800);
       border-radius: var(--radius-md);
       margin-bottom: 10px;
@@ -722,6 +1076,7 @@
       font-family: "Instrument Serif", Georgia, serif;
       font-size: 1.35rem;
       font-weight: 400;
+      line-height: 1.1;
     }
 
     .clan-badge {
@@ -730,20 +1085,82 @@
       padding: 2px 10px;
       border-radius: 999px;
       background: var(--emerald-100);
-      color: var(--emerald-800);
+      color: var(--emerald-900);
+      flex-shrink: 0;
     }
 
-    /* ================= MODO 5: DIAGRAMA CLÁSSICO HORIZONTAL ================= */
+    /* ================= MODO 5: DIAGRAMA HORIZONTAL ================= */
+    .htree-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .htree-hint {
+      font-size: 0.76rem;
+      color: var(--ink-600);
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .zoom-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-800);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    .zoom-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--ink-600);
+      min-width: 42px;
+      text-align: center;
+    }
+
     .h-tree-scroll {
-      overflow-x: auto;
-      padding: 8px 0 18px;
+      overflow: auto;
+      padding: 12px 6px 22px;
       -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+    }
+
+    .h-tree-stage {
+      min-width: max-content;
+      transform-origin: top left;
+      transition: transform 160ms ease;
     }
 
     .h-tree {
       min-width: max-content;
       display: flex;
       justify-content: center;
+      padding: 6px 16px;
     }
 
     .h-tree ul {
@@ -756,7 +1173,6 @@
     .h-tree li {
       position: relative;
       list-style: none;
-      float: left;
       text-align: center;
       padding: 22px 6px 0;
     }
@@ -796,23 +1212,28 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      min-width: 126px;
-      max-width: 168px;
+      min-width: 130px;
+      max-width: 174px;
       padding: 9px 10px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-light);
       background: #ffffff;
       box-shadow: var(--shadow-xs);
+      transition: opacity var(--transition);
     }
 
     .h-node.male { background: var(--male-bg); border-color: var(--male-border); }
     .h-node.female { background: var(--female-bg); border-color: var(--female-border); }
+    .h-node.collateral { border-style: dashed; }
     .h-node.root { border-width: 2.5px; max-width: 240px; padding: 12px 16px; }
+    .h-node.dimmed { opacity: 0.28; }
 
     /* ================= MODO 6: TABELA RESPONSIVA ================= */
     .table-scroll {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
     }
 
     table {
@@ -827,22 +1248,33 @@
       color: #ffffff;
       text-align: left;
       padding: 11px 12px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
     }
 
     td {
       padding: 10px 12px;
       border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
     }
 
-    tr:nth-child(even) td {
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) td {
       background: var(--bg-subtle);
     }
 
-    tr.hl-row td {
+    tbody tr.hl-row td {
       background: var(--gold-bg);
+    }
+
+    tbody tr:hover td {
+      background: var(--emerald-50);
     }
 
     /* ================= IMPRESSÃO / PDF ================= */
@@ -854,6 +1286,7 @@
 
       body {
         background: #ffffff;
+        background-image: none;
         padding: 0;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -864,14 +1297,8 @@
         max-width: 100%;
       }
 
-      .toolbar, .desktop-tabs, .mobile-bottom-nav, .btn-print {
+      .toolbar, .desktop-nav-bar, .mobile-bottom-nav, .mobile-print-btn, .vtree-controls, .htree-bar {
         display: none !important;
-      }
-
-      .hero {
-        padding: 14px 18px;
-        margin-bottom: 12px;
-        box-shadow: none;
       }
 
       .metrics-grid {
@@ -890,6 +1317,12 @@
         gap: 9px;
       }
 
+      .h-tree-scroll {
+        border: none;
+        overflow: visible;
+        background: transparent;
+      }
+
       .h-tree {
         zoom: 0.68;
       }
@@ -898,73 +1331,120 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- CABEÇALHO -->
-    <header class="hero">
-      <div>
-        <div class="hero-badge">✦ Atlas Genealógico • Mobile &amp; PDF</div>
-        <h1>Daniel Douglas Melo Gomes Neto</h1>
-        <p>Visualização responsiva conectada diretamente ao arquivo <strong>arvore-familysearch.csv</strong> da pasta.</p>
-        <div class="hero-meta-row">
-          <span class="file-chip" id="csv-status">📄 arvore-familysearch.csv • Carregando...</span>
-          <button type="button" class="btn-print" onclick="window.print()">
-            🖨️ Imprimir / PDF
-          </button>
-        </div>
-      </div>
-    </header>
-
     <!-- RESUMO RÁPIDO (2x2 no Mobile, 4x1 no Desktop) -->
-    <section class="metrics-grid">
-      <div class="metric-card">
-        <div class="metric-title">Total na Árvore</div>
+    <section class="metrics-grid" aria-label="Resumo da árvore genealógica">
+      <button type="button" class="metric-card is-selected" data-metric-filter="all" title="Mostrar todos os registros">
+        <div class="metric-top">
+          <span class="metric-title">Total na Árvore</span>
+          <span class="metric-ico" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+        </div>
         <div class="metric-val" id="stat-total">0</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-title">Homens / Mulheres</div>
+        <div class="metric-sub" id="stat-alive-sub">Carregando...</div>
+      </button>
+
+      <button type="button" class="metric-card" data-metric-filter="all" title="Distribuição por sexo">
+        <div class="metric-top">
+          <span class="metric-title">Homens / Mulheres</span>
+          <span class="metric-ico" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+          </span>
+        </div>
         <div class="metric-val" id="stat-sex">0 / 0</div>
-      </div>
-      <div class="metric-card gold">
-        <div class="metric-title">Sem Cônjuge</div>
+        <div class="metric-sub" id="stat-sex-sub">Proporção</div>
+      </button>
+
+      <button type="button" class="metric-card gold" data-metric-filter="nospouse" title="Filtrar registros sem cônjuge listado">
+        <div class="metric-top">
+          <span class="metric-title">Sem Cônjuge</span>
+          <span class="metric-ico" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+        </div>
         <div class="metric-val" id="stat-nospouse">0</div>
-      </div>
-      <div class="metric-card gold">
-        <div class="metric-title">Nome Simples</div>
+        <div class="metric-sub">Clique para filtrar</div>
+      </button>
+
+      <button type="button" class="metric-card gold" data-metric-filter="singlename" title="Filtrar registros com nome simples">
+        <div class="metric-top">
+          <span class="metric-title">Nome Simples</span>
+          <span class="metric-ico" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </span>
+        </div>
         <div class="metric-val" id="stat-single">0</div>
-      </div>
+        <div class="metric-sub">Clique para filtrar</div>
+      </button>
     </section>
 
     <!-- BUSCA + FILTROS RÁPIDOS -->
-    <section class="toolbar">
+    <section class="toolbar" aria-label="Busca e filtros">
       <div class="search-field">
-        <input type="text" id="search-box" placeholder="Buscar nome, sobrenome, ano ou ID..." />
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="search-box" placeholder="Buscar nome, sobrenome, ano ou ID..." autocomplete="off" />
+        <button type="button" class="search-clear" id="search-clear" aria-label="Limpar busca">×</button>
       </div>
-      <div class="filter-scroller" id="filter-bar">
-        <button type="button" class="filter-chip active" data-filter="all">Todos</button>
-        <button type="button" class="filter-chip" data-filter="special">★ Destaques</button>
-        <button type="button" class="filter-chip" data-filter="nospouse">Sem Cônjuge</button>
-        <button type="button" class="filter-chip" data-filter="singlename">Nome Simples</button>
-        <button type="button" class="filter-chip" data-filter="alive">Vivos</button>
-        <button type="button" class="filter-chip" data-filter="male">Homens</button>
-        <button type="button" class="filter-chip" data-filter="female">Mulheres</button>
+      <div class="filter-row">
+        <div class="filter-scroller" id="filter-bar">
+          <button type="button" class="filter-chip active" data-filter="all">Todos</button>
+          <button type="button" class="filter-chip" data-filter="special">★ Destaques</button>
+          <button type="button" class="filter-chip" data-filter="nospouse">Sem Cônjuge</button>
+          <button type="button" class="filter-chip" data-filter="singlename">Nome Simples</button>
+          <button type="button" class="filter-chip" data-filter="alive">Vivos</button>
+          <button type="button" class="filter-chip" data-filter="male">Homens</button>
+          <button type="button" class="filter-chip" data-filter="female">Mulheres</button>
+        </div>
       </div>
     </section>
 
     <!-- ABAS NO DESKTOP -->
-<nav class="desktop-tabs" id="desktop-nav">
-        <button type="button" class="d-tab active" data-view="view-vtree">🌿 Linhagem Vertical</button>
+    <div class="desktop-nav-bar">
+      <nav class="desktop-tabs" id="desktop-nav" aria-label="Modos de visualização">
+        <button type="button" class="d-tab active" data-view="view-vtree">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+          Linhagem Vertical
+        </button>
+        <button type="button" class="d-tab" data-view="view-feed">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          Cartões
+        </button>
+        <button type="button" class="d-tab" data-view="view-timeline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Linha do Tempo
+        </button>
+        <button type="button" class="d-tab" data-view="view-clans">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          Por Sobrenome
+        </button>
+        <button type="button" class="d-tab" data-view="view-htree">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v5"/><path d="M6 17v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>
+          Diagrama
+        </button>
+        <button type="button" class="d-tab" data-view="view-table">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+          Tabela
+        </button>
+      </nav>
 
-      <button type="button" class="d-tab" data-view="view-feed">📱 Cartões Mobile</button>
-      <button type="button" class="d-tab" data-view="view-timeline">⏳ Linha do Tempo</button>
-      <button type="button" class="d-tab" data-view="view-clans">🏛️ Por Sobrenome</button>
-      <button type="button" class="d-tab" data-view="view-htree">🌳 Árvore Diagrama</button>
-      <button type="button" class="d-tab" data-view="view-table">📋 Tabela</button>
-    </nav>
+      <button type="button" class="btn-print" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Imprimir / PDF
+      </button>
+    </div>
 
     <!-- FOLHA DE CONTEÚDO -->
     <main class="content-sheet">
-     <div class="sheet-header">
+      <div class="sheet-header">
         <div>
-          <h2 id="view-title">Linhagem Vertical por Ramo</h2>
+          <div class="sheet-title-row">
+            <h2 id="view-title">Linhagem Vertical por Ramo</h2>
+            <button type="button" class="mobile-print-btn" onclick="window.print()" aria-label="Imprimir ou salvar PDF" title="Imprimir / PDF">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </button>
+          </div>
           <p id="view-desc">Hierarquia vertical por ramo familiar</p>
         </div>
         <div class="legend-bar">
@@ -974,13 +1454,18 @@
         </div>
       </div>
 
- <!-- MODO 1: CARTÕES MOBILE-FIRST -->
+      <!-- MODO 1: CARTÕES -->
       <section id="view-feed" class="view-panel">
         <div class="mobile-cards-list" id="feed-container"></div>
       </section>
 
       <!-- MODO 2 (PADRÃO): LINHAGEM VERTICAL -->
       <section id="view-vtree" class="view-panel active">
+        <div class="vtree-controls">
+          <button type="button" class="vtree-ctrl-btn active" id="btn-toggle-collaterals-v">Colaterais: Sim</button>
+          <button type="button" class="vtree-ctrl-btn" id="btn-expand-all">Expandir ramos</button>
+          <button type="button" class="vtree-ctrl-btn" id="btn-collapse-all">Recolher ramos</button>
+        </div>
         <div class="vertical-tree" id="vtree-container"></div>
       </section>
 
@@ -988,7 +1473,7 @@
       <section id="view-timeline" class="view-panel">
         <div class="timeline" id="timeline-container"></div>
       </section>
-<nav class="mobile-bottom-nav" id="mobile-nav">
+
       <!-- MODO 4: POR SOBRENOME / RAMO -->
       <section id="view-clans" class="view-panel">
         <div id="clans-container"></div>
@@ -996,8 +1481,22 @@
 
       <!-- MODO 5: ÁRVORE CLÁSSICA HORIZONTAL -->
       <section id="view-htree" class="view-panel">
-        <div class="h-tree-scroll">
-          <div class="h-tree" id="htree-container"></div>
+        <div class="htree-bar">
+          <span class="htree-hint">Deslize horizontalmente para explorar todas as gerações.</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <button type="button" class="vtree-ctrl-btn active" id="btn-toggle-collaterals-h">Colaterais: Sim</button>
+            <div class="zoom-controls">
+              <button type="button" class="zoom-btn" id="zoom-out" aria-label="Diminuir zoom">−</button>
+              <span class="zoom-label" id="zoom-label">100%</span>
+              <button type="button" class="zoom-btn" id="zoom-in" aria-label="Aumentar zoom">+</button>
+              <button type="button" class="zoom-btn" id="zoom-reset" aria-label="Resetar zoom">1:1</button>
+            </div>
+          </div>
+        </div>
+        <div class="h-tree-scroll" id="htree-scroll">
+          <div class="h-tree-stage" id="htree-stage">
+            <div class="h-tree" id="htree-container"></div>
+          </div>
         </div>
       </section>
 
@@ -1009,8 +1508,10 @@
               <tr>
                 <th>#</th>
                 <th>Nome</th>
+                <th>Ger.</th>
                 <th>Sexo</th>
                 <th>Datas / Status</th>
+                <th>Cônjuge</th>
                 <th>Destaque</th>
                 <th>ID</th>
               </tr>
@@ -1023,38 +1524,1194 @@
   </div>
 
   <!-- NAVEGAÇÃO INFERIOR FIXA PARA MOBILE -->
-<nav class="mobile-bottom-nav" id="mobile-nav">
-    <button type="button" class="m-tab" data-view="view-feed">
-      <span class="ico">📱</span><span>Cartões</span>
-    </button>
+  <nav class="mobile-bottom-nav" id="mobile-nav" aria-label="Navegação mobile">
     <button type="button" class="m-tab active" data-view="view-vtree">
-      <span class="ico">🌿</span><span>Linhagem</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+      <span>Linhagem</span>
+    </button>
+    <button type="button" class="m-tab" data-view="view-feed">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Cartões</span>
     </button>
     <button type="button" class="m-tab" data-view="view-timeline">
-      <span class="ico">⏳</span><span>Épocas</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Épocas</span>
     </button>
     <button type="button" class="m-tab" data-view="view-clans">
-      <span class="ico">🏛️</span><span>Famílias</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+      <span>Famílias</span>
     </button>
     <button type="button" class="m-tab" data-view="view-htree">
-      <span class="ico">🌳</span><span>Árvore</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v5"/><path d="M6 17v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>
+      <span>Árvore</span>
     </button>
     <button type="button" class="m-tab" data-view="view-table">
-      <span class="ico">📋</span><span>Tabela</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+      <span>Tabela</span>
     </button>
   </nav>
 
-  <!-- FALLBACK EMBUTIDO DO CSV -->
-  <script id="fallback-csv" type="text/plain"></script>
+  <!-- FALLBACK EMBUTIDO DO JSON (para abertura direta via file://) -->
+  <script id="fallback-data" type="application/json">
+{
+  "exportedAt": "2026-12-14T18:42:45.726Z",
+  "sourceUrl": "https://www.familysearch.org/pt/tree/pedigree/portrait/G7LX-J3J",
+  "totalPeople": 63,
+  "people": [
+    {
+      "id": "G7LX-J3J",
+      "name": "Daniel Douglas Melo Gomes Neto",
+      "sex": "Masculino",
+      "datesOrStatus": "2004–Vivo",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/G7LX-J3J",
+      "spouseIds": [],
+      "generation": 0,
+      "birthYear": "2004",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "PXZN-HH6",
+      "name": "Decivaldo Lopes Gomes",
+      "sex": "Masculino",
+      "datesOrStatus": "1975–Vivo",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZN-HH6",
+      "spouseIds": [
+        "PXZN-P1D"
+      ],
+      "generation": 1,
+      "birthYear": "1975",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "PXZN-P1D",
+      "name": "Ianivam Miriam de Melo",
+      "sex": "Feminino",
+      "datesOrStatus": "1975–Viva",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZN-P1D",
+      "spouseIds": [
+        "PXZN-HH6"
+      ],
+      "generation": 1,
+      "birthYear": "1975",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "LR6X-294",
+      "name": "Ana José da Rosa",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/LR6X-294",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "P91L-YRP",
+      "name": "Ângelo Vieira de Melo",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/P91L-YRP",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXNM-12S",
+      "name": "Anizia Marques de Sousa",
+      "sex": "Feminino",
+      "datesOrStatus": "Viva",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXNM-12S",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "PS2P-KWS",
+      "name": "Brasilina Vieira de Melo",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PS2P-KWS",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXZN-LB2",
+      "name": "DANIEL BRITO GOMES",
+      "sex": "Masculino",
+      "datesOrStatus": "1940–2019",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZN-LB2",
+      "spouseIds": [
+        "PXZN-DLL"
+      ],
+      "generation": 2,
+      "birthYear": "1940",
+      "deathYear": "2019",
+      "isLiving": false
+    },
+    {
+      "id": "PXZN-DLL",
+      "name": "EROTIDES LOPES GOMES",
+      "sex": "Feminino",
+      "datesOrStatus": "Viva",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZN-DLL",
+      "spouseIds": [
+        "PXZN-LB2"
+      ],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "PXN9-95Y",
+      "name": "Florentino marques de sousa",
+      "sex": "Masculino",
+      "datesOrStatus": "Vivo",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXN9-95Y",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "PXZN-8SJ",
+      "name": "Flosina De Souza Melo",
+      "sex": "Feminino",
+      "datesOrStatus": "1944–Viva",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZN-8SJ",
+      "spouseIds": [
+        "G6SJ-DLJ"
+      ],
+      "generation": 2,
+      "birthYear": "1944",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "PXNM-JNQ",
+      "name": "Izaltina marques de sousa",
+      "sex": "Masculino",
+      "datesOrStatus": "1947–Falecido",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXNM-JNQ",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "1947",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXF1-TSX",
+      "name": "Joao Dos Passos Sousa",
+      "sex": "Masculino",
+      "datesOrStatus": "Vivo",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXF1-TSX",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "GFYV-CJB",
+      "name": "João Vieira de Melo",
+      "sex": "Masculino",
+      "datesOrStatus": "1929–1991",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/GFYV-CJB",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "1929",
+      "deathYear": "1991",
+      "isLiving": false
+    },
+    {
+      "id": "PXNM-137",
+      "name": "Joaquim Auxiliador De Sousa",
+      "sex": "Masculino",
+      "datesOrStatus": "Vivo",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXNM-137",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "LR6X-K2R",
+      "name": "Joaquim José da Rosa",
+      "sex": "Masculino",
+      "datesOrStatus": "1963–2012",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/LR6X-K2R",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "1963",
+      "deathYear": "2012",
+      "isLiving": false
+    },
+    {
+      "id": "LR66-W9H",
+      "name": "José Cândido da Rosa Neto",
+      "sex": "Masculino",
+      "datesOrStatus": "1954–Falecido",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/LR66-W9H",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "1954",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "G6SJ-DLJ",
+      "name": "Laurentino Vieira de Melo",
+      "sex": "Masculino",
+      "datesOrStatus": "1936–2006",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/G6SJ-DLJ",
+      "spouseIds": [
+        "PXZN-8SJ"
+      ],
+      "generation": 2,
+      "birthYear": "1936",
+      "deathYear": "2006",
+      "isLiving": false
+    },
+    {
+      "id": "PXNM-WNT",
+      "name": "Leonice Marques de Sousa",
+      "sex": "Feminino",
+      "datesOrStatus": "Viva",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXNM-WNT",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "GDZT-3L2",
+      "name": "Raimundo Vieira De Mello",
+      "sex": "Masculino",
+      "datesOrStatus": "1933–1964",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/GDZT-3L2",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "1933",
+      "deathYear": "1964",
+      "isLiving": false
+    },
+    {
+      "id": "PWLX-NZC",
+      "name": "Rosalvo Vieira de Melo",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PWLX-NZC",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXN9-7SB",
+      "name": "Valdeci Marques de Sousa",
+      "sex": "Masculino",
+      "datesOrStatus": "Vivo",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXN9-7SB",
+      "spouseIds": [],
+      "generation": 2,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": true
+    },
+    {
+      "id": "PXNM-TB2",
+      "name": "Adelino Jose Rosa",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXNM-TB2",
+      "spouseIds": [],
+      "generation": 3,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "LR6X-VMY",
+      "name": "Antônia Francisca da Rosa",
+      "sex": "Feminino",
+      "datesOrStatus": "1932–2010",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/LR6X-VMY",
+      "spouseIds": [
+        "LR6X-JN5"
+      ],
+      "generation": 3,
+      "birthYear": "1932",
+      "deathYear": "2010",
+      "isLiving": false
+    },
+    {
+      "id": "G5ZM-6GJ",
+      "name": "atanazio Vieira de melo",
+      "sex": "Masculino",
+      "datesOrStatus": "1917–2009",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/G5ZM-6GJ",
+      "spouseIds": [
+        "G5ZM-B1Q"
+      ],
+      "generation": 3,
+      "birthYear": "1917",
+      "deathYear": "2009",
+      "isLiving": false
+    },
+    {
+      "id": "LR6X-JN5",
+      "name": "Cândido José da Rosa",
+      "sex": "Masculino",
+      "datesOrStatus": "1932–1964",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/LR6X-JN5",
+      "spouseIds": [
+        "LR6X-VMY"
+      ],
+      "generation": 3,
+      "birthYear": "1932",
+      "deathYear": "1964",
+      "isLiving": false
+    },
+    {
+      "id": "P4RC-NF7",
+      "name": "João Marquês de Sousa",
+      "sex": "Masculino",
+      "datesOrStatus": "1924–Falecido",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/P4RC-NF7",
+      "spouseIds": [],
+      "generation": 3,
+      "birthYear": "1924",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GFY2-JSG",
+      "name": "João Vieira da Melo",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GFY2-JSG",
+      "spouseIds": [
+        "GDZT-QR2"
+      ],
+      "generation": 3,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXZJ-3B9",
+      "name": "José marques de souza",
+      "sex": "Masculino",
+      "datesOrStatus": "1919–Falecido",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZJ-3B9",
+      "spouseIds": [
+        "PXZJ-SRN"
+      ],
+      "generation": 3,
+      "birthYear": "1919",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GDZT-QR2",
+      "name": "Laurência Souza Guimarães",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GDZT-QR2",
+      "spouseIds": [
+        "GFY2-JSG"
+      ],
+      "generation": 3,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXZJ-SRN",
+      "name": "Maria Rosa de Souza",
+      "sex": "Feminino",
+      "datesOrStatus": "1925–Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZJ-SRN",
+      "spouseIds": [
+        "PXZJ-3B9"
+      ],
+      "generation": 3,
+      "birthYear": "1925",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXZG-JX3",
+      "name": "Maximinio Gomes",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZG-JX3",
+      "spouseIds": [],
+      "generation": 3,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXZJ-VNF",
+      "name": "Olavo Pereira Lopes",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZJ-VNF",
+      "spouseIds": [
+        "PXZJ-CZ1"
+      ],
+      "generation": 3,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "G5ZM-B1Q",
+      "name": "olidia Maria de melo",
+      "sex": "Feminino",
+      "datesOrStatus": "1929–1971",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/G5ZM-B1Q",
+      "spouseIds": [
+        "G5ZM-6GJ"
+      ],
+      "generation": 3,
+      "birthYear": "1929",
+      "deathYear": "1971",
+      "isLiving": false
+    },
+    {
+      "id": "PXN9-W4H",
+      "name": "Raimunda",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": true,
+      "noSpouseListed": true,
+      "flags": [
+        "nome_simples",
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXN9-W4H",
+      "spouseIds": [],
+      "generation": 3,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXZJ-CZ1",
+      "name": "Raimunda Vieira Lopes",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZJ-CZ1",
+      "spouseIds": [
+        "PXZJ-VNF"
+      ],
+      "generation": 3,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GN7R-37J",
+      "name": "Rosa Maria Vecci Martins",
+      "sex": "Feminino",
+      "datesOrStatus": "1943–2008",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GN7R-37J",
+      "spouseIds": [
+        "GN7R-F2X"
+      ],
+      "generation": 3,
+      "birthYear": "1943",
+      "deathYear": "2008",
+      "isLiving": false
+    },
+    {
+      "id": "GN7R-F2X",
+      "name": "Saturnino Vieira de Melo",
+      "sex": "Masculino",
+      "datesOrStatus": "1942–2021",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GN7R-F2X",
+      "spouseIds": [
+        "GN7R-37J"
+      ],
+      "generation": 3,
+      "birthYear": "1942",
+      "deathYear": "2021",
+      "isLiving": false
+    },
+    {
+      "id": "P4RZ-PY6",
+      "name": "Antônio",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": true,
+      "noSpouseListed": false,
+      "flags": [
+        "nome_simples"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/P4RZ-PY6",
+      "spouseIds": [
+        "P4RZ-3SH"
+      ],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXZJ-QDJ",
+      "name": "Atanazio Pereira Lopes",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZJ-QDJ",
+      "spouseIds": [
+        "PXZJ-8JB"
+      ],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "P4RZ-3SH",
+      "name": "Benedita Emília de Sousa",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/P4RZ-3SH",
+      "spouseIds": [
+        "P4RZ-PY6"
+      ],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GF12-VPW",
+      "name": "Domingas Maria de Moura",
+      "sex": "Feminino",
+      "datesOrStatus": "1875–1959",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GF12-VPW",
+      "spouseIds": [
+        "GFY2-LXN"
+      ],
+      "generation": 4,
+      "birthYear": "1875",
+      "deathYear": "1959",
+      "isLiving": false
+    },
+    {
+      "id": "GMM4-826",
+      "name": "José Cândido da Rosa",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GMM4-826",
+      "spouseIds": [
+        "GMM4-WWS"
+      ],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GMM4-WWS",
+      "name": "Leocadia Maria de Jesus",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GMM4-WWS",
+      "spouseIds": [
+        "GMM4-826"
+      ],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXZJ-8JB",
+      "name": "Maria Lins da Silva Lopes",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PXZJ-8JB",
+      "spouseIds": [
+        "PXZJ-QDJ"
+      ],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GFY2-LXN",
+      "name": "Victor Vieira de Melo",
+      "sex": "Masculino",
+      "datesOrStatus": "1870–1935",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GFY2-LXN",
+      "spouseIds": [
+        "GF12-VPW"
+      ],
+      "generation": 4,
+      "birthYear": "1870",
+      "deathYear": "1935",
+      "isLiving": false
+    },
+    {
+      "id": "GF1L-MSH",
+      "name": "Alexandrina Maria de Moura",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GF1L-MSH",
+      "spouseIds": [
+        "GF12-579"
+      ],
+      "generation": 5,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PWCC-NFK",
+      "name": "Barcelino José de Abreu",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PWCC-NFK",
+      "spouseIds": [],
+      "generation": 5,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GDZT-HJW",
+      "name": "Clemente Vieira de Melo",
+      "sex": "Masculino",
+      "datesOrStatus": "–1889",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GDZT-HJW",
+      "spouseIds": [
+        "GF1L-ZJK"
+      ],
+      "generation": 5,
+      "birthYear": "",
+      "deathYear": "1889",
+      "isLiving": false
+    },
+    {
+      "id": "PXF1-VHY",
+      "name": "Franscio",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": true,
+      "noSpouseListed": true,
+      "flags": [
+        "nome_simples",
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXF1-VHY",
+      "spouseIds": [],
+      "generation": 5,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GF1L-ZJK",
+      "name": "Gertrudes Maria de Moura",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GF1L-ZJK",
+      "spouseIds": [
+        "GDZT-HJW"
+      ],
+      "generation": 5,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GF12-R5T",
+      "name": "Ignês Maria de Moura",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GF12-R5T",
+      "spouseIds": [
+        "GF1L-SCW"
+      ],
+      "generation": 5,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GF1L-SCW",
+      "name": "Jose Maria de Souza",
+      "sex": "Masculino",
+      "datesOrStatus": "–1871",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GF1L-SCW",
+      "spouseIds": [
+        "GF12-R5T"
+      ],
+      "generation": 5,
+      "birthYear": "",
+      "deathYear": "1871",
+      "isLiving": false
+    },
+    {
+      "id": "GF12-579",
+      "name": "José Viríssimo Gomes",
+      "sex": "Masculino",
+      "datesOrStatus": "–1904",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GF12-579",
+      "spouseIds": [
+        "GF1L-MSH"
+      ],
+      "generation": 5,
+      "birthYear": "",
+      "deathYear": "1904",
+      "isLiving": false
+    },
+    {
+      "id": "PXNM-7RR",
+      "name": "Jovelina",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": true,
+      "noSpouseListed": true,
+      "flags": [
+        "nome_simples",
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXNM-7RR",
+      "spouseIds": [],
+      "generation": 5,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GDZT-CQZ",
+      "name": "Ana Pedra Vieira De Mello",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GDZT-CQZ",
+      "spouseIds": [
+        "GDZT-WXV"
+      ],
+      "generation": 6,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PWCZ-DF6",
+      "name": "Barcelino José de Abreu",
+      "sex": "Masculino",
+      "datesOrStatus": "–1886",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PWCZ-DF6",
+      "spouseIds": [
+        "GF1G-XVK"
+      ],
+      "generation": 6,
+      "birthYear": "",
+      "deathYear": "1886",
+      "isLiving": false
+    },
+    {
+      "id": "GF1G-XVK",
+      "name": "Emerenciana Maria de Moura",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GF1G-XVK",
+      "spouseIds": [
+        "PWCZ-DF6"
+      ],
+      "generation": 6,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GDZT-WXV",
+      "name": "Francisco Vieira De Mello",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GDZT-WXV",
+      "spouseIds": [
+        "GDZT-CQZ"
+      ],
+      "generation": 6,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "GDZT-71Q",
+      "name": "Aleardo Vieira De Mello",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/GDZT-71Q",
+      "spouseIds": [],
+      "generation": 7,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PWCC-YS8",
+      "name": "Izabel de Britto",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PWCC-YS8",
+      "spouseIds": [
+        "PWCZ-J8K"
+      ],
+      "generation": 7,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PWCZ-J8K",
+      "name": "José Joaquim de Abreu",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/PWCZ-J8K",
+      "spouseIds": [
+        "PWCC-YS8"
+      ],
+      "generation": 7,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PWCZ-4NV",
+      "name": "Abreu",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": true,
+      "noSpouseListed": true,
+      "flags": [
+        "nome_simples",
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PWCZ-4NV",
+      "spouseIds": [],
+      "generation": 8,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    }
+  ]
+}
+  </script>
 
   <script>
-    const CSV_FILE = 'arvore-familysearch.csv';
+    const DATA_JSON_FILE = 'arvore-familysearch.json';
+    const DATA_CSV_FILE = 'arvore-familysearch.csv';
     let records = [];
+    let recordsById = new Map();
     let activeFilter = 'all';
     let searchTerm = '';
+    let htreeZoom = 1;
+    let showCollaterals = true;
+    const collapsedBranches = new Set();
+
+    function normalizePerson(obj) {
+      const name = String(obj.name || 'Sem nome').trim();
+      const words = name.split(/\s+/).filter(Boolean);
+      const singleName = typeof obj.singleName === 'boolean'
+        ? obj.singleName
+        : (String(obj.singleName).toLowerCase() === 'true' || words.length <= 1);
+
+      const spouseIds = Array.isArray(obj.spouseIds)
+        ? obj.spouseIds.map(s => String(s).trim().toUpperCase()).filter(Boolean)
+        : String(obj.spouseIds || '').split('|').map(s => s.trim().toUpperCase()).filter(Boolean);
+
+      const noSpouseListed = typeof obj.noSpouseListed === 'boolean'
+        ? obj.noSpouseListed
+        : (obj.noSpouseListed !== undefined && obj.noSpouseListed !== ''
+            ? String(obj.noSpouseListed).toLowerCase() === 'true'
+            : spouseIds.length === 0);
+
+      const datesOrStatus = String(obj.datesOrStatus || '').trim();
+      const birthYear = String(obj.birthYear || '').trim();
+      const deathYear = String(obj.deathYear || '').trim();
+      const isLiving = typeof obj.isLiving === 'boolean'
+        ? obj.isLiving
+        : (obj.isLiving !== undefined && obj.isLiving !== ''
+            ? String(obj.isLiving).toLowerCase() === 'true'
+            : /viv[oa]/i.test(datesOrStatus));
+
+      const rawGen = obj.generation;
+      const generation = (rawGen !== undefined && rawGen !== null && rawGen !== '') ? Number(rawGen) : null;
+
+      const flags = [];
+      if (singleName) flags.push('Nome simples');
+      if (noSpouseListed) flags.push('Sem cônjuge listado');
+
+      const yearStr = birthYear || deathYear || (datesOrStatus.match(/(\d{4})/)?.[1] || '');
+      const sortYear = yearStr ? parseInt(yearStr, 10) : 9999;
+
+      return {
+        id: String(obj.id || '').trim().toUpperCase(),
+        name,
+        sex: String(obj.sex || 'Não informado').trim(),
+        datesOrStatus,
+        birthYear,
+        deathYear,
+        isLiving,
+        generation: Number.isFinite(generation) ? generation : null,
+        spouseIds,
+        singleName,
+        noSpouseListed,
+        isSpecial: singleName || noSpouseListed,
+        flags,
+        sortYear,
+        url: String(obj.url || '').trim()
+      };
+    }
+
+    function parseJSONData(data) {
+      const list = Array.isArray(data) ? data : (Array.isArray(data?.people) ? data.people : []);
+      return list.map(normalizePerson);
+    }
 
     function parseCSV(text) {
-      const clean = String(text || '').replace(/^﻿/, '').trim();
+      const clean = String(text || '').replace(/^\uFEFF/, '').trim();
       const rows = [];
       let row = [];
       let cell = '';
@@ -1095,32 +2752,14 @@
         .map(r => {
           const obj = {};
           headers.forEach((h, i) => { obj[h] = r[i] ?? ''; });
-
-          const name = (obj.name || 'Sem nome').trim();
-          const words = name.split(/\s+/).filter(Boolean);
-          const singleName = String(obj.singleName).toLowerCase() === 'true' || words.length <= 1;
-          const noSpouseListed = String(obj.noSpouseListed).toLowerCase() === 'true';
-
-          const flags = [];
-          if (singleName) flags.push('Nome simples');
-          if (noSpouseListed) flags.push('Sem cônjuge listado');
-
-          const yearMatch = (obj.datesOrStatus || '').match(/(\d{4})/);
-          const sortYear = yearMatch ? parseInt(yearMatch[1], 10) : 9999;
-
-          return {
-            id: (obj.id || '').trim(),
-            name,
-            sex: (obj.sex || 'Não informado').trim(),
-            datesOrStatus: (obj.datesOrStatus || '').trim(),
-            singleName,
-            noSpouseListed,
-            isSpecial: singleName || noSpouseListed,
-            flags,
-            sortYear,
-            url: (obj.url || '').trim()
-          };
+          return normalizePerson(obj);
         });
+    }
+
+    function spouseNamesOf(p) {
+      return (p.spouseIds || [])
+        .map(id => recordsById.get(id)?.name || id)
+        .filter(Boolean);
     }
 
     function esc(s) {
@@ -1131,34 +2770,68 @@
         .replace(/"/g, '&quot;');
     }
 
-    function filteredRecords() {
-      return records.filter(p => {
-        if (activeFilter === 'special' && !p.isSpecial) return false;
-        if (activeFilter === 'nospouse' && !p.noSpouseListed) return false;
-        if (activeFilter === 'singlename' && !p.singleName) return false;
-        if (activeFilter === 'alive' && !/viv[oa]/i.test(p.datesOrStatus)) return false;
-        if (activeFilter === 'male' && !p.sex.toLowerCase().startsWith('m')) return false;
-        if (activeFilter === 'female' && !p.sex.toLowerCase().startsWith('f')) return false;
+    function matchesFilters(p) {
+      if (activeFilter === 'special' && !p.isSpecial) return false;
+      if (activeFilter === 'nospouse' && !p.noSpouseListed) return false;
+      if (activeFilter === 'singlename' && !p.singleName) return false;
+      if (activeFilter === 'alive' && !p.isLiving) return false;
+      if (activeFilter === 'male' && !p.sex.toLowerCase().startsWith('m')) return false;
+      if (activeFilter === 'female' && !p.sex.toLowerCase().startsWith('f')) return false;
 
-        if (searchTerm) {
-          const hay = `${p.name} ${p.id} ${p.datesOrStatus} ${p.flags.join(' ')}`.toLowerCase();
-          if (!hay.includes(searchTerm)) return false;
-        }
-        return true;
-      });
+      if (searchTerm) {
+        const spouses = spouseNamesOf(p).join(' ');
+        const genStr = p.generation !== null ? `g${p.generation}` : '';
+        const hay = `${p.name} ${p.id} ${p.datesOrStatus} ${spouses} ${genStr} ${p.flags.join(' ')}`
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+        const needle = searchTerm
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+        if (!hay.includes(needle)) return false;
+      }
+      return true;
+    }
+
+    function filteredRecords() {
+      return records.filter(matchesFilters);
     }
 
     function renderMetrics() {
       const total = records.length;
       const males = records.filter(p => p.sex.toLowerCase().startsWith('m')).length;
       const females = records.filter(p => p.sex.toLowerCase().startsWith('f')).length;
+      const alive = records.filter(p => p.isLiving).length;
       const noSpouse = records.filter(p => p.noSpouseListed).length;
       const single = records.filter(p => p.singleName).length;
 
+      const malePct = total ? Math.round((males / total) * 100) : 0;
+      const femalePct = total ? 100 - malePct : 0;
+
       document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-alive-sub').textContent = `${alive} vivos registrados`;
       document.getElementById('stat-sex').textContent = `${males} / ${females}`;
+      document.getElementById('stat-sex-sub').textContent = `${malePct}% H • ${femalePct}% M`;
       document.getElementById('stat-nospouse').textContent = noSpouse;
       document.getElementById('stat-single').textContent = single;
+    }
+
+    function renderIdChip(p, extraStyle = '') {
+      const styleAttr = extraStyle ? ` style="${extraStyle}"` : '';
+      const extIco = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+      return p.url
+        ? `<a class="id-link" href="${esc(p.url)}" target="_blank" rel="noopener"${styleAttr}>${esc(p.id)}${extIco}</a>`
+        : `<span class="id-link"${styleAttr}>${esc(p.id)}</span>`;
+    }
+
+    function buildEmptyState() {
+      return `
+        <div class="empty-state">
+          <p>Nenhum registro encontrado para este filtro ou busca.</p>
+          <button type="button" class="btn-reset" onclick="resetFilters()">Limpar filtros</button>
+        </div>
+      `;
     }
 
     function buildCardHTML(p) {
@@ -1168,131 +2841,211 @@
       const flagBadge = p.flags.length
         ? `<div class="flag-pill">★ ${esc(p.flags.join(' • '))}</div>`
         : '';
-      const idEl = p.url
-        ? `<a class="id-link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.id)}</a>`
-        : `<span class="id-link">${esc(p.id)}</span>`;
+      const genBadge = p.generation !== null
+        ? `<span class="gen-tag" title="Geração ${p.generation}">G${p.generation}</span>`
+        : '';
+      const spouses = spouseNamesOf(p);
+      const spouseLine = spouses.length
+        ? `<div class="spouse-line">Cônjuge: <strong>${esc(spouses.join(' • '))}</strong></div>`
+        : '';
 
       return `
         <article class="m-card ${sexCls} ${specCls}">
           <div class="m-card-top">
-            <div>
+            <div style="min-width:0">
               <div class="m-card-name">${esc(p.name)}</div>
               ${flagBadge}
             </div>
-            ${idEl}
+            ${renderIdChip(p)}
           </div>
           <div class="m-card-info">
             <span class="sex-tag ${isM ? 'm' : 'f'}">${esc(p.sex)}</span>
+            ${genBadge}
             <span>${esc(p.datesOrStatus || 'Sem data')}</span>
           </div>
+          ${spouseLine}
         </article>
       `;
     }
 
     function renderFeed(list) {
       const el = document.getElementById('feed-container');
-      el.innerHTML = list.length
-        ? list.map(buildCardHTML).join('')
-        : '<p style="color:var(--ink-600)">Nenhum registro encontrado para este filtro.</p>';
+      el.innerHTML = list.length ? list.map(buildCardHTML).join('') : buildEmptyState();
     }
 
-    function renderVerticalTree() {
-      const lineages = [
-        {
-          title: 'Lado Paterno — Família Gomes & Lopes',
-          steps: [
-            { id: 'G7LX-J3J', rel: 'Titular', depth: 0 },
-            { id: 'PXZN-HH6', rel: 'Pai', depth: 1 },
-            { id: 'PXZN-LB2', rel: 'Avô Paterno', depth: 2 },
-            { id: 'PXZG-JX3', rel: 'Bisavô Paterno', depth: 3 },
-            { id: 'PXZN-DLL', rel: 'Avó Paterna', depth: 2 },
-            { id: 'PXZJ-VNF', rel: 'Bisavô Paterno (Lopes)', depth: 3 },
-            { id: 'PXZJ-CZ1', rel: 'Bisavó Paterna (Lopes)', depth: 3 }
-          ]
-        },
-        {
-          title: 'Lado Materno (Ramo Avô) — Vieira de Melo & Moura',
-          steps: [
-            { id: 'PXZN-P1D', rel: 'Mãe', depth: 0 },
-            { id: 'G6SJ-DLJ', rel: 'Avô Materno', depth: 1 },
-            { id: 'GFY2-JSG', rel: 'Bisavô', depth: 2 },
-            { id: 'GFY2-LXN', rel: 'Trisavô', depth: 3 },
-            { id: 'GDZT-HJW', rel: 'Tetravô (Melo)', depth: 4 },
-            { id: 'GDZT-WXV', rel: 'Pentavô (Mello)', depth: 5 },
-            { id: 'GDZT-71Q', rel: 'Hexavô (Mello)', depth: 6 },
-            { id: 'GDZT-CQZ', rel: 'Pentavó (Mello)', depth: 5 },
-            { id: 'GF1L-ZJK', rel: 'Tetravó (Moura)', depth: 4 },
-            { id: 'PWCZ-DF6', rel: 'Pentavô (Abreu)', depth: 5 },
-            { id: 'PWCZ-4NV', rel: 'Hexavô (Abreu)', depth: 6 },
-            { id: 'GF1G-XVK', rel: 'Pentavó (Moura)', depth: 5 },
-            { id: 'GF12-VPW', rel: 'Trisavó (Moura)', depth: 3 },
-            { id: 'GF12-579', rel: 'Tetravô (Gomes)', depth: 4 },
-            { id: 'GF1L-MSH', rel: 'Tetravó (Moura)', depth: 4 },
-            { id: 'GF1L-SCW', rel: 'Pentavô (Souza)', depth: 5 },
-            { id: 'GF12-R5T', rel: 'Pentavó (Moura)', depth: 5 },
-            { id: 'GDZT-QR2', rel: 'Bisavó (Guimarães)', depth: 2 }
-          ]
-        },
-        {
-          title: 'Lado Materno (Ramo Avó) — Souza & Cândido da Rosa',
-          steps: [
-            { id: 'PXZN-8SJ', rel: 'Avó Materna', depth: 0 },
-            { id: 'PXZJ-3B9', rel: 'Bisavô (Souza)', depth: 1 },
-            { id: 'P4RZ-PY6', rel: 'Trisavô', depth: 2 },
-            { id: 'P4RZ-3SH', rel: 'Trisavó (Sousa)', depth: 2 },
-            { id: 'PXZJ-SRN', rel: 'Bisavó (Rosa)', depth: 1 },
-            { id: 'GMM4-826', rel: 'Trisavô (Rosa)', depth: 2 },
-            { id: 'PXF1-VHY', rel: 'Tetravô', depth: 3 },
-            { id: 'GMM4-WWS', rel: 'Trisavó (Jesus)', depth: 2 },
-            { id: 'PXNM-7RR', rel: 'Tetravó', depth: 3 }
-          ]
-        }
-      ];
+    const LINEAGES = [
+      {
+        key: 'paterno',
+        title: 'Lado Paterno — Família Gomes & Lopes',
+        steps: [
+          { id: 'G7LX-J3J', rel: 'Titular', depth: 0 },
+          { id: 'PXZN-HH6', rel: 'Pai', depth: 1 },
+          { id: 'PXZN-LB2', rel: 'Avô Paterno', depth: 2 },
+          { id: 'PXZG-JX3', rel: 'Bisavô Paterno', depth: 3 },
+          { id: 'PXZN-DLL', rel: 'Avó Paterna', depth: 2 },
+          { id: 'PXZJ-VNF', rel: 'Bisavô Paterno (Lopes)', depth: 3 },
+          { id: 'PXZJ-QDJ', rel: 'Trisavô Paterno (Lopes)', depth: 4 },
+          { id: 'PXZJ-8JB', rel: 'Trisavó Paterna (Lopes)', depth: 4 },
+          { id: 'PXZJ-CZ1', rel: 'Bisavó Paterna (Lopes)', depth: 3 }
+        ]
+      },
+      {
+        key: 'materno-avo',
+        title: 'Lado Materno (Ramo Avô) — Vieira de Melo, Moura & Abreu',
+        steps: [
+          { id: 'PXZN-P1D', rel: 'Mãe', depth: 0 },
+          { id: 'G6SJ-DLJ', rel: 'Avô Materno', depth: 1 },
+          { id: 'GFYV-CJB', rel: 'Tio-avô • Irmão de Laurentino', depth: 1, collateral: true },
+          { id: 'GDZT-3L2', rel: 'Tio-avô • Irmão de Laurentino', depth: 1, collateral: true },
+          { id: 'PS2P-KWS', rel: 'Tia-avó • Irmã de Laurentino', depth: 1, collateral: true },
+          { id: 'PWLX-NZC', rel: 'Tio-avô • Irmão de Laurentino', depth: 1, collateral: true },
+          { id: 'P91L-YRP', rel: 'Tio-avô • Irmão de Laurentino', depth: 1, collateral: true },
+          { id: 'GFY2-JSG', rel: 'Bisavô', depth: 2 },
+          { id: 'G5ZM-6GJ', rel: 'Tio-bisavô • Irmão de João', depth: 2, collateral: true },
+          { id: 'G5ZM-B1Q', rel: 'Esposa de Atanazio', depth: 2, collateral: true },
+          { id: 'GN7R-F2X', rel: 'Tio-bisavô • Irmão de João', depth: 2, collateral: true },
+          { id: 'GN7R-37J', rel: 'Esposa de Saturnino', depth: 2, collateral: true },
+          { id: 'GFY2-LXN', rel: 'Trisavô', depth: 3 },
+          { id: 'GDZT-HJW', rel: 'Tetravô (Melo)', depth: 4 },
+          { id: 'GDZT-WXV', rel: 'Pentavô (Mello)', depth: 5 },
+          { id: 'GDZT-71Q', rel: 'Hexavô (Mello)', depth: 6 },
+          { id: 'GDZT-CQZ', rel: 'Pentavó (Mello)', depth: 5 },
+          { id: 'GF1L-ZJK', rel: 'Tetravó (Moura)', depth: 4 },
+          { id: 'PWCC-NFK', rel: 'Irmão de Gertrudes (Abreu)', depth: 4, collateral: true },
+          { id: 'PWCZ-DF6', rel: 'Pentavô (Abreu)', depth: 5 },
+          { id: 'PWCZ-J8K', rel: 'Irmão de Barcelino (Abreu)', depth: 5, collateral: true },
+          { id: 'PWCC-YS8', rel: 'Esposa de José Joaquim de Abreu', depth: 5, collateral: true },
+          { id: 'PWCZ-4NV', rel: 'Hexavô (Abreu)', depth: 6 },
+          { id: 'GF1G-XVK', rel: 'Pentavó (Moura)', depth: 5 },
+          { id: 'GF12-VPW', rel: 'Trisavó (Moura)', depth: 3 },
+          { id: 'GF12-579', rel: 'Tetravô (Gomes)', depth: 4 },
+          { id: 'GF1L-MSH', rel: 'Tetravó (Moura)', depth: 4 },
+          { id: 'GF1L-SCW', rel: 'Pentavô (Souza)', depth: 5 },
+          { id: 'GF12-R5T', rel: 'Pentavó (Moura • Irmã de Gertrudes)', depth: 5 },
+          { id: 'PWCZ-DF6', rel: 'Hexavô (Abreu • mesmo casal)', depth: 6 },
+          { id: 'GF1G-XVK', rel: 'Hexavó (Moura • mesmo casal)', depth: 6 },
+          { id: 'GDZT-QR2', rel: 'Bisavó (Guimarães)', depth: 2 }
+        ]
+      },
+      {
+        key: 'materno-avof',
+        title: 'Lado Materno (Ramo Avó) — Souza & Cândido da Rosa',
+        steps: [
+          { id: 'PXZN-8SJ', rel: 'Avó Materna', depth: 0 },
+          { id: 'PXNM-JNQ', rel: 'Tio-avô • Irmão de Flosina', depth: 0, collateral: true },
+          { id: 'PXNM-12S', rel: 'Tia-avó • Irmã de Flosina', depth: 0, collateral: true },
+          { id: 'PXN9-95Y', rel: 'Tio-avô • Irmão de Flosina', depth: 0, collateral: true },
+          { id: 'PXF1-TSX', rel: 'Tio-avô • Irmão de Flosina', depth: 0, collateral: true },
+          { id: 'PXNM-137', rel: 'Tio-avô • Irmão de Flosina', depth: 0, collateral: true },
+          { id: 'PXNM-WNT', rel: 'Tia-avó • Irmã de Flosina', depth: 0, collateral: true },
+          { id: 'PXN9-7SB', rel: 'Tio-avô • Irmão de Flosina', depth: 0, collateral: true },
+          { id: 'PXZJ-3B9', rel: 'Bisavô (Souza)', depth: 1 },
+          { id: 'P4RC-NF7', rel: 'Tio-bisavô • Irmão de José Marques', depth: 1, collateral: true },
+          { id: 'P4RZ-PY6', rel: 'Trisavô', depth: 2 },
+          { id: 'P4RZ-3SH', rel: 'Trisavó (Sousa)', depth: 2 },
+          { id: 'PXZJ-SRN', rel: 'Bisavó (Rosa)', depth: 1 },
+          { id: 'LR6X-JN5', rel: 'Tio-bisavô • Irmão de Maria Rosa', depth: 1, collateral: true },
+          { id: 'LR6X-VMY', rel: 'Esposa de Cândido José da Rosa', depth: 1, collateral: true },
+          { id: 'LR66-W9H', rel: 'Filho de Cândido e Antônia', depth: 2, collateral: true },
+          { id: 'LR6X-K2R', rel: 'Filho de Cândido e Antônia', depth: 2, collateral: true },
+          { id: 'LR6X-294', rel: 'Filha de Cândido e Antônia', depth: 2, collateral: true },
+          { id: 'PXNM-TB2', rel: 'Tio-bisavô • Irmão de Maria Rosa', depth: 1, collateral: true },
+          { id: 'PXN9-W4H', rel: 'Tia-bisavó • Irmã de Maria Rosa', depth: 1, collateral: true },
+          { id: 'GMM4-826', rel: 'Trisavô (Rosa)', depth: 2 },
+          { id: 'PXNM-7RR', rel: 'Tetravó (Mãe de José Cândido)', depth: 3 },
+          { id: 'GMM4-WWS', rel: 'Trisavó (Jesus)', depth: 2 },
+          { id: 'PXF1-VHY', rel: 'Tetravô (Pai de Leocadia)', depth: 3 }
+        ]
+      }
+    ];
 
-      document.getElementById('vtree-container').innerHTML = lineages.map(branch => `
-        <div class="v-branch">
-          <div class="v-branch-head">
-            <span>${esc(branch.title)}</span>
-            <span>${branch.steps.length}</span>
-          </div>
-          <div class="v-branch-body">
-            ${branch.steps.map(st => {
-              const p = records.find(r => r.id === st.id);
-              if (!p) return '';
-              const sexCls = p.sex.toLowerCase().startsWith('m') ? 'male' : 'female';
-              const hlCls = (p.isSpecial && p.id !== 'G7LX-J3J') ? 'is-highlighted' : '';
-              const flag = (p.flags.length && p.id !== 'G7LX-J3J')
-                ? `<div class="flag-pill">★ ${esc(p.flags.join(' • '))}</div>` : '';
-              return `
-                <div class="v-step" style="--depth:${st.depth}">
-                  <div class="v-node ${sexCls} ${hlCls}">
-                    <div>
-                      <span class="v-rel">${esc(st.rel)}</span>
-                      <div class="v-name">${esc(p.name)}</div>
-                      <div class="v-dates">${esc(p.datesOrStatus)}</div>
-                      ${flag}
+    function renderVerticalTree() {
+      const hasQuery = activeFilter !== 'all' || Boolean(searchTerm);
+      const chevronSvg = `<svg class="v-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+
+      document.getElementById('vtree-container').innerHTML = LINEAGES.map(branch => {
+        const visibleSteps = branch.steps.filter(st => showCollaterals || !st.collateral);
+        const isCollapsed = collapsedBranches.has(branch.key);
+        const matchCount = visibleSteps.reduce((acc, st) => {
+          const p = records.find(r => r.id === st.id);
+          return acc + (p && matchesFilters(p) ? 1 : 0);
+        }, 0);
+
+        const badgeText = hasQuery ? `${matchCount}/${visibleSteps.length}` : `${visibleSteps.length}`;
+
+        return `
+          <div class="v-branch ${isCollapsed ? 'collapsed' : ''}" data-branch="${branch.key}">
+            <button type="button" class="v-branch-head" aria-expanded="${!isCollapsed}">
+              <span>${esc(branch.title)}</span>
+              <span class="v-branch-meta">
+                <span class="v-branch-count">${badgeText}</span>
+                ${chevronSvg}
+              </span>
+            </button>
+            <div class="v-branch-body">
+              ${visibleSteps.map(st => {
+                const p = records.find(r => r.id === st.id);
+                if (!p) return '';
+                const sexCls = p.sex.toLowerCase().startsWith('m') ? 'male' : 'female';
+                const hlCls = (p.isSpecial && p.id !== 'G7LX-J3J') ? 'is-highlighted' : '';
+                const colCls = st.collateral ? 'collateral' : '';
+                const dimCls = (hasQuery && !matchesFilters(p)) ? 'dimmed' : '';
+                const flag = (p.flags.length && p.id !== 'G7LX-J3J')
+                  ? `<div class="flag-pill">★ ${esc(p.flags.join(' • '))}</div>` : '';
+                return `
+                  <div class="v-step" data-depth="${st.depth}" style="--depth:${st.depth}">
+                    <div class="v-node ${sexCls} ${hlCls} ${colCls} ${dimCls}">
+                      <div style="min-width:0">
+                        <span class="v-rel">${esc(st.rel)}</span>
+                        <div class="v-name">${esc(p.name)}</div>
+                        <div class="v-dates">${esc(p.datesOrStatus)}</div>
+                        ${flag}
+                      </div>
+                      <div class="v-node-foot">${renderIdChip(p)}</div>
                     </div>
-                    <span class="id-link">${esc(p.id)}</span>
                   </div>
-                </div>
-              `;
-            }).join('')}
+                `;
+              }).join('')}
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+
+      document.querySelectorAll('.v-branch-head').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const branchEl = btn.closest('.v-branch');
+          const key = branchEl.dataset.branch;
+          const willCollapse = !branchEl.classList.contains('collapsed');
+          branchEl.classList.toggle('collapsed', willCollapse);
+          btn.setAttribute('aria-expanded', String(!willCollapse));
+          if (willCollapse) collapsedBranches.add(key);
+          else collapsedBranches.delete(key);
+        });
+      });
     }
 
     function renderTimeline(list) {
+      const el = document.getElementById('timeline-container');
+      if (!list.length) {
+        el.innerHTML = buildEmptyState();
+        return;
+      }
       const sorted = [...list].sort((a, b) => a.sortYear - b.sortYear);
-      document.getElementById('timeline-container').innerHTML = sorted.map(p => `
+      el.innerHTML = sorted.map(p => `
         <div class="tl-item">
-          <span class="tl-year">${p.sortYear !== 9999 ? p.sortYear : 'Sem ano exato'}</span>
+          <span class="tl-year">${p.sortYear !== 9999 ? p.sortYear : 'Sem ano'}</span>
           ${buildCardHTML(p)}
         </div>
       `).join('');
     }
 
     function renderClans(list) {
+      const el = document.getElementById('clans-container');
+      if (!list.length) {
+        el.innerHTML = buildEmptyState();
+        return;
+      }
+
       const groups = new Map();
       list.forEach(p => {
         const norm = p.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -1310,7 +3063,7 @@
         groups.get(clan).push(p);
       });
 
-      document.getElementById('clans-container').innerHTML = Array.from(groups.entries()).map(([title, members]) => `
+      el.innerHTML = Array.from(groups.entries()).map(([title, members]) => `
         <div class="clan-section">
           <div class="clan-header">
             <h3>${esc(title)}</h3>
@@ -1324,22 +3077,25 @@
     }
 
     function hNode(id, fallback, role, extra = '') {
-      const p = records.find(x => x.id === id) || { id, name: fallback, sex: 'Masculino', datesOrStatus: '', isSpecial: false, flags: [] };
+      const p = records.find(x => x.id === id) || { id, name: fallback, sex: 'Masculino', datesOrStatus: '', isSpecial: false, flags: [], url: '' };
+      const hasQuery = activeFilter !== 'all' || Boolean(searchTerm);
       const sexCls = p.sex.toLowerCase().startsWith('m') ? 'male' : 'female';
       const hlCls = (p.isSpecial && id !== 'G7LX-J3J') ? 'is-highlighted' : '';
+      const dimCls = (hasQuery && !matchesFilters(p)) ? 'dimmed' : '';
       const flag = (p.flags.length && id !== 'G7LX-J3J') ? `<span class="flag-pill">${esc(p.flags.join(' • '))}</span>` : '';
       return `
-        <div class="h-node ${sexCls} ${hlCls} ${extra}">
+        <div class="h-node ${sexCls} ${hlCls} ${dimCls} ${extra}">
           <span class="v-rel">${esc(role)}</span>
           <span class="v-name" style="font-size:0.78rem">${esc(p.name)}</span>
           <span class="v-dates" style="font-size:0.68rem">${esc(p.datesOrStatus)}</span>
-          <span class="id-link" style="margin-top:4px;font-size:0.62rem">${esc(p.id)}</span>
+          ${renderIdChip(p, 'margin-top:5px;font-size:0.62rem;padding:2px 6px')}
           ${flag}
         </div>
       `;
     }
 
     function renderHorizontalTree() {
+      const col = html => (showCollaterals ? html : '');
       document.getElementById('htree-container').innerHTML = `
         <ul>
           <li>
@@ -1355,7 +3111,13 @@
                   <li>
                     ${hNode('PXZN-DLL', 'EROTIDES LOPES GOMES', 'Avó Paterna')}
                     <ul>
-                      <li>${hNode('PXZJ-VNF', 'Olavo Pereira Lopes', 'Bisavô')}</li>
+                      <li>
+                        ${hNode('PXZJ-VNF', 'Olavo Pereira Lopes', 'Bisavô')}
+                        <ul>
+                          <li>${hNode('PXZJ-QDJ', 'Atanazio Pereira Lopes', 'Trisavô')}</li>
+                          <li>${hNode('PXZJ-8JB', 'Maria Lins da Silva Lopes', 'Trisavó')}</li>
+                        </ul>
+                      </li>
                       <li>${hNode('PXZJ-CZ1', 'Raimunda Vieira Lopes', 'Bisavó')}</li>
                     </ul>
                   </li>
@@ -1367,9 +3129,26 @@
                   <li>
                     ${hNode('G6SJ-DLJ', 'Laurentino Vieira de Melo', 'Avô Materno')}
                     <ul>
+                      ${col(`
+                        <li>${hNode('GFYV-CJB', 'João Vieira de Melo', 'Irmão de Laurentino', 'collateral')}</li>
+                        <li>${hNode('GDZT-3L2', 'Raimundo Vieira De Mello', 'Irmão de Laurentino', 'collateral')}</li>
+                        <li>${hNode('PS2P-KWS', 'Brasilina Vieira de Melo', 'Irmã de Laurentino', 'collateral')}</li>
+                        <li>${hNode('PWLX-NZC', 'Rosalvo Vieira de Melo', 'Irmão de Laurentino', 'collateral')}</li>
+                        <li>${hNode('P91L-YRP', 'Ângelo Vieira de Melo', 'Irmão de Laurentino', 'collateral')}</li>
+                      `)}
                       <li>
                         ${hNode('GFY2-JSG', 'João Vieira da Melo', 'Bisavô')}
                         <ul>
+                          ${col(`
+                            <li>
+                              ${hNode('G5ZM-6GJ', 'atanazio Vieira de melo', 'Irmão de João', 'collateral')}
+                              <ul><li>${hNode('G5ZM-B1Q', 'olidia Maria de melo', 'Esposa', 'collateral')}</li></ul>
+                            </li>
+                            <li>
+                              ${hNode('GN7R-F2X', 'Saturnino Vieira de Melo', 'Irmão de João', 'collateral')}
+                              <ul><li>${hNode('GN7R-37J', 'Rosa Maria Vecci Martins', 'Esposa', 'collateral')}</li></ul>
+                            </li>
+                          `)}
                           <li>
                             ${hNode('GFY2-LXN', 'Victor Vieira de Melo', 'Trisavô')}
                             <ul>
@@ -1386,9 +3165,18 @@
                               <li>
                                 ${hNode('GF1L-ZJK', 'Gertrudes Maria de Moura', 'Tetravó')}
                                 <ul>
+                                  ${col(`<li>${hNode('PWCC-NFK', 'Barcelino José de Abreu', 'Irmão de Gertrudes', 'collateral')}</li>`)}
                                   <li>
                                     ${hNode('PWCZ-DF6', 'Barcelino José de Abreu', 'Pentavô')}
-                                    <ul><li>${hNode('PWCZ-4NV', 'Abreu', 'Hexavô')}</li></ul>
+                                    <ul>
+                                      <li>${hNode('PWCZ-4NV', 'Abreu', 'Hexavô')}</li>
+                                      ${col(`
+                                        <li>
+                                          ${hNode('PWCZ-J8K', 'José Joaquim de Abreu', 'Irmão de Barcelino', 'collateral')}
+                                          <ul><li>${hNode('PWCC-YS8', 'Izabel de Britto', 'Esposa', 'collateral')}</li></ul>
+                                        </li>
+                                      `)}
+                                    </ul>
                                   </li>
                                   <li>${hNode('GF1G-XVK', 'Emerenciana Maria de Moura', 'Pentavó')}</li>
                                 </ul>
@@ -1403,7 +3191,13 @@
                                 ${hNode('GF1L-MSH', 'Alexandrina Maria de Moura', 'Tetravó')}
                                 <ul>
                                   <li>${hNode('GF1L-SCW', 'Jose Maria de Souza', 'Pentavô')}</li>
-                                  <li>${hNode('GF12-R5T', 'Ignês Maria de Moura', 'Pentavó')}</li>
+                                  <li>
+                                    ${hNode('GF12-R5T', 'Ignês Maria de Moura', 'Pentavó')}
+                                    <ul>
+                                      <li>${hNode('PWCZ-DF6', 'Barcelino José de Abreu', 'Hexavô (mesmo ramo)')}</li>
+                                      <li>${hNode('GF1G-XVK', 'Emerenciana Maria de Moura', 'Hexavó (mesmo ramo)')}</li>
+                                    </ul>
+                                  </li>
                                 </ul>
                               </li>
                             </ul>
@@ -1416,9 +3210,19 @@
                   <li>
                     ${hNode('PXZN-8SJ', 'Flosina De Souza Melo', 'Avó Materna')}
                     <ul>
+                      ${col(`
+                        <li>${hNode('PXNM-JNQ', 'Izaltina marques de sousa', 'Irmão de Flosina', 'collateral')}</li>
+                        <li>${hNode('PXNM-12S', 'Anizia Marques de Sousa', 'Irmã de Flosina', 'collateral')}</li>
+                        <li>${hNode('PXN9-95Y', 'Florentino marques de sousa', 'Irmão de Flosina', 'collateral')}</li>
+                        <li>${hNode('PXF1-TSX', 'Joao Dos Passos Sousa', 'Irmão de Flosina', 'collateral')}</li>
+                        <li>${hNode('PXNM-137', 'Joaquim Auxiliador De Sousa', 'Irmão de Flosina', 'collateral')}</li>
+                        <li>${hNode('PXNM-WNT', 'Leonice Marques de Sousa', 'Irmã de Flosina', 'collateral')}</li>
+                        <li>${hNode('PXN9-7SB', 'Valdeci Marques de Sousa', 'Irmão de Flosina', 'collateral')}</li>
+                      `)}
                       <li>
                         ${hNode('PXZJ-3B9', 'José marques de souza', 'Bisavô')}
                         <ul>
+                          ${col(`<li>${hNode('P4RC-NF7', 'João Marquês de Sousa', 'Irmão de José Marques', 'collateral')}</li>`)}
                           <li>${hNode('P4RZ-PY6', 'Antônio', 'Trisavô')}</li>
                           <li>${hNode('P4RZ-3SH', 'Benedita Emília de Sousa', 'Trisavó')}</li>
                         </ul>
@@ -1426,13 +3230,26 @@
                       <li>
                         ${hNode('PXZJ-SRN', 'Maria Rosa de Souza', 'Bisavó')}
                         <ul>
+                          ${col(`
+                            <li>
+                              ${hNode('LR6X-JN5', 'Cândido José da Rosa', 'Irmão de Maria Rosa', 'collateral')}
+                              <ul>
+                                <li>${hNode('LR6X-VMY', 'Antônia Francisca da Rosa', 'Esposa', 'collateral')}</li>
+                                <li>${hNode('LR66-W9H', 'José Cândido da Rosa Neto', 'Filho', 'collateral')}</li>
+                                <li>${hNode('LR6X-K2R', 'Joaquim José da Rosa', 'Filho', 'collateral')}</li>
+                                <li>${hNode('LR6X-294', 'Ana José da Rosa', 'Filha', 'collateral')}</li>
+                              </ul>
+                            </li>
+                            <li>${hNode('PXNM-TB2', 'Adelino Jose Rosa', 'Irmão de Maria Rosa', 'collateral')}</li>
+                            <li>${hNode('PXN9-W4H', 'Raimunda', 'Irmã de Maria Rosa', 'collateral')}</li>
+                          `)}
                           <li>
                             ${hNode('GMM4-826', 'José Cândido da Rosa', 'Trisavô')}
-                            <ul><li>${hNode('PXF1-VHY', 'Franscio', 'Tetravô')}</li></ul>
+                            <ul><li>${hNode('PXNM-7RR', 'Jovelina', 'Tetravó')}</li></ul>
                           </li>
                           <li>
                             ${hNode('GMM4-WWS', 'Leocadia Maria de Jesus', 'Trisavó')}
-                            <ul><li>${hNode('PXNM-7RR', 'Jovelina', 'Tetravó')}</li></ul>
+                            <ul><li>${hNode('PXF1-VHY', 'Franscio', 'Tetravô')}</li></ul>
                           </li>
                         </ul>
                       </li>
@@ -1447,21 +3264,57 @@
     }
 
     function renderTable(list) {
-      document.getElementById('table-container').innerHTML = list.map((p, idx) => {
+      const tbody = document.getElementById('table-container');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--ink-600)">Nenhum registro encontrado para este filtro.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((p, idx) => {
         const isM = p.sex.toLowerCase().startsWith('m');
         const flagHtml = p.flags.length ? `<span class="flag-pill">★ ${esc(p.flags.join(' • '))}</span>` : '—';
-        const idLink = p.url ? `<a class="id-link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.id)}</a>` : esc(p.id);
+        const genHtml = p.generation !== null ? `<span class="gen-tag">G${p.generation}</span>` : '—';
+        const spouses = spouseNamesOf(p);
+        const spouseHtml = spouses.length ? esc(spouses.join(', ')) : '—';
         return `
           <tr class="${p.isSpecial ? 'hl-row' : ''}">
             <td>${idx + 1}</td>
             <td><strong>${esc(p.name)}</strong></td>
+            <td>${genHtml}</td>
             <td><span class="sex-tag ${isM ? 'm' : 'f'}">${esc(p.sex)}</span></td>
             <td>${esc(p.datesOrStatus || '—')}</td>
+            <td>${spouseHtml}</td>
             <td>${flagHtml}</td>
-            <td>${idLink}</td>
+            <td>${renderIdChip(p)}</td>
           </tr>
         `;
       }).join('');
+    }
+
+    function syncFilterUI() {
+      document.querySelectorAll('#filter-bar .filter-chip').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === activeFilter);
+      });
+      document.querySelectorAll('.metric-card').forEach(card => {
+        const f = card.dataset.metricFilter;
+        const selected = (f === activeFilter && (f !== 'all' || card === document.querySelector('.metric-card')));
+        card.classList.toggle('is-selected', selected);
+      });
+    }
+
+    function setFilter(filterKey) {
+      activeFilter = filterKey;
+      syncFilterUI();
+      refreshAll();
+    }
+
+    function resetFilters() {
+      activeFilter = 'all';
+      searchTerm = '';
+      const input = document.getElementById('search-box');
+      input.value = '';
+      document.getElementById('search-clear').classList.remove('visible');
+      syncFilterUI();
+      refreshAll();
     }
 
     function refreshAll() {
@@ -1476,25 +3329,40 @@
       document.getElementById('view-desc').textContent = `Exibindo ${list.length} de ${records.length} registros`;
     }
 
-    async function initCSV() {
-      const statusEl = document.getElementById('csv-status');
+    async function initData() {
+      let loaded = [];
       try {
-        const response = await fetch(`./${CSV_FILE}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!response.ok) throw new Error('HTTP error');
-        const text = await response.text();
-        const parsed = parseCSV(text);
-        if (!parsed.length) throw new Error('Empty CSV');
-        records = parsed;
-        statusEl.textContent = `📄 ${CSV_FILE} • ${records.length} registros`;
-      } catch (_) {
-        records = parseCSV(document.getElementById('fallback-csv').textContent);
-        statusEl.textContent = `📄 ${CSV_FILE} (local) • ${records.length} registros`;
+        const resJson = await fetch(`./${DATA_JSON_FILE}?t=${Date.now()}`, { cache: 'no-store' });
+        if (resJson.ok) {
+          loaded = parseJSONData(await resJson.json());
+        }
+      } catch (_) {}
+
+      if (!loaded.length) {
+        try {
+          const resCsv = await fetch(`./${DATA_CSV_FILE}?t=${Date.now()}`, { cache: 'no-store' });
+          if (resCsv.ok) {
+            loaded = parseCSV(await resCsv.text());
+          }
+        } catch (_) {}
       }
+
+      if (!loaded.length) {
+        const fallbackEl = document.getElementById('fallback-data');
+        if (fallbackEl) {
+          try {
+            loaded = parseJSONData(JSON.parse(fallbackEl.textContent));
+          } catch (_) {}
+        }
+      }
+
+      records = loaded;
+      recordsById = new Map(records.map(r => [r.id, r]));
       refreshAll();
     }
 
     const viewLabels = {
-      'view-feed': 'Cartões Individuais (Mobile)',
+      'view-feed': 'Cartões Individuais',
       'view-vtree': 'Linhagem Vertical por Ramo',
       'view-timeline': 'Linha do Tempo Cronológica',
       'view-clans': 'Agrupamento por Sobrenome',
@@ -1511,6 +3379,35 @@
       });
 
       document.getElementById('view-title').textContent = viewLabels[viewId] || 'Visualização';
+
+      if (viewId === 'view-htree') {
+        requestAnimationFrame(() => {
+          const scroller = document.getElementById('htree-scroll');
+          if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+            scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
+          }
+        });
+      }
+    }
+
+    function applyZoom(val) {
+      htreeZoom = Math.min(1.4, Math.max(0.3, Math.round(val * 10) / 10));
+      const stage = document.getElementById('htree-stage');
+      stage.style.transform = `scale(${htreeZoom})`;
+      document.getElementById('zoom-label').textContent = `${Math.round(htreeZoom * 100)}%`;
+    }
+
+    function toggleCollaterals() {
+      showCollaterals = !showCollaterals;
+      ['btn-toggle-collaterals-v', 'btn-toggle-collaterals-h'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.classList.toggle('active', showCollaterals);
+          btn.textContent = showCollaterals ? 'Colaterais: Sim' : 'Colaterais: Não';
+        }
+      });
+      renderVerticalTree();
+      renderHorizontalTree();
     }
 
     document.querySelectorAll('[data-view]').forEach(btn => {
@@ -1518,20 +3415,54 @@
     });
 
     document.querySelectorAll('#filter-bar .filter-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#filter-bar .filter-chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeFilter = btn.dataset.filter;
-        refreshAll();
+      btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+    });
+
+    document.querySelectorAll('.metric-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const target = card.dataset.metricFilter;
+        if (target && target !== 'all' && activeFilter === target) {
+          setFilter('all');
+        } else {
+          setFilter(target || 'all');
+        }
       });
     });
 
-    document.getElementById('search-box').addEventListener('input', e => {
-      searchTerm = e.target.value.trim().toLowerCase();
+    const searchInput = document.getElementById('search-box');
+    const searchClear = document.getElementById('search-clear');
+
+    searchInput.addEventListener('input', e => {
+      searchTerm = e.target.value.trim();
+      searchClear.classList.toggle('visible', searchTerm.length > 0);
       refreshAll();
     });
 
-    initCSV();
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchTerm = '';
+      searchClear.classList.remove('visible');
+      searchInput.focus();
+      refreshAll();
+    });
+
+    document.getElementById('btn-expand-all').addEventListener('click', () => {
+      collapsedBranches.clear();
+      renderVerticalTree();
+    });
+
+    document.getElementById('btn-collapse-all').addEventListener('click', () => {
+      LINEAGES.forEach(b => collapsedBranches.add(b.key));
+      renderVerticalTree();
+    });
+
+    document.getElementById('btn-toggle-collaterals-v').addEventListener('click', toggleCollaterals);
+    document.getElementById('btn-toggle-collaterals-h').addEventListener('click', toggleCollaterals);
+    document.getElementById('zoom-in').addEventListener('click', () => applyZoom(htreeZoom + 0.1));
+    document.getElementById('zoom-out').addEventListener('click', () => applyZoom(htreeZoom - 0.1));
+    document.getElementById('zoom-reset').addEventListener('click', () => applyZoom(1));
+
+    initData();
   </script>
 </body>
 </html>

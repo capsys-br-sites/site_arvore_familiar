@@ -1,12 +1,12 @@
 (() => {
   const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 
-  // Mapeia quantas pessoas existem por grupo de casal visível no DOM
+  // 1) Mapeia cônjuges reais (IDs) em todos os grupos de casal visíveis
   const coupleGroups = Array.from(document.querySelectorAll('[data-nav-couple], [data-testid^="couple-"]'));
-  const spouseCountByPersonId = new Map();
+  const spousesById = new Map();
 
   for (const group of coupleGroups) {
-    const tiles = Array.from(group.querySelectorAll('[data-nav-tile]'));
+    const tiles = Array.from(group.querySelectorAll('[data-nav-tile], [data-testid="person"]'));
     const idsInGroup = new Set();
     for (const tile of tiles) {
       const link = tile.querySelector('a[href*="/tree/person/"]');
@@ -14,19 +14,23 @@
       if (match) idsInGroup.add(match[1].toUpperCase());
     }
     for (const id of idsInGroup) {
-      spouseCountByPersonId.set(id, Math.max(spouseCountByPersonId.get(id) || 0, idsInGroup.size - 1));
+      if (!spousesById.has(id)) spousesById.set(id, new Set());
+      for (const other of idsInGroup) {
+        if (other !== id) spousesById.get(id).add(other);
+      }
     }
   }
 
-  // Coleta todas as pessoas renderizadas no DOM
+  // 2) Coleta pessoas no DOM, mesclando duplicados e capturando posição vertical (geração)
   const personEls = Array.from(document.querySelectorAll('[data-testid="person"]'));
   const byId = new Map();
+  const yPositions = [];
 
   for (const el of personEls) {
     const link = el.querySelector('a[href*="/tree/person/"]');
     const href = link?.getAttribute('href') || '';
     const idMatch = href.match(/\/tree\/person\/([A-Z0-9-]+)/i);
-    const id = idMatch ? idMatch[1].toUpperCase() : null;
+    const id = idMatch ? idMatch[1].toUpperCase() : '';
 
     const part1 = el.querySelector('[data-testid="namePart1"]')?.textContent?.trim() || '';
     const part2 = el.querySelector('[data-testid="namePart2"]')?.textContent?.trim() || '';
@@ -37,39 +41,101 @@
     const titleNameLine = titleLines[0]?.split('·')[0]?.trim() || '';
     const name = (fullNameFromParts || titleNameLine || 'Sem nome').replace(/\s+/g, ' ');
 
-    const datesLine = titleLines[1]?.split('·')[0]?.trim() || '';
+    const datesLine = (titleLines[1]?.split('·')[0] || '').trim();
+    const years = datesLine.match(/\d{4}/g) || [];
+    const birthYear = datesLine.startsWith('–') || datesLine.startsWith('-') ? '' : (years[0] || '');
+    const deathYear = datesLine.startsWith('–') || datesLine.startsWith('-')
+      ? (years[0] || '')
+      : (years[1] || '');
+    const isLiving = /viv[oa]/i.test(datesLine);
 
     const tileWrapper = el.closest('[sex]');
     const sexAttr = (tileWrapper?.getAttribute('sex') || '').toUpperCase();
     const sex = sexAttr === 'MALE' ? 'Masculino' : sexAttr === 'FEMALE' ? 'Feminino' : 'Não informado';
 
-    const words = name.split(/\s+/).filter(Boolean);
-    const isSingleName = words.length <= 1;
-    const spouseCount = id ? (spouseCountByPersonId.get(id) ?? 0) : 0;
-    const noSpouseListed = spouseCount === 0;
+    const rect = el.getBoundingClientRect();
+    const y = Math.round(rect.top);
+    if (rect.height > 0) yPositions.push(y);
 
     const key = id || `${name}__${datesLine}`;
-    if (!byId.has(key)) {
+    const spouseIds = id && spousesById.has(id) ? Array.from(spousesById.get(id)) : [];
+    const existing = byId.get(key);
+
+    if (!existing) {
       byId.set(key, {
-        id: id || '',
+        id,
         name,
         sex,
         datesOrStatus: datesLine,
-        singleName: isSingleName,
-        noSpouseListed,
-        flags: [
-          ...(isSingleName ? ['nome_simples'] : []),
-          ...(noSpouseListed ? ['sem_conjuge_listado'] : [])
-        ],
+        birthYear,
+        deathYear,
+        isLiving,
+        spouseIds: new Set(spouseIds),
+        yCoords: rect.height > 0 ? [y] : [],
         url: href ? new URL(href, location.origin).href : ''
       });
+    } else {
+      // Mescla informações caso a pessoa apareça em mais de um ramo
+      if (name.length > existing.name.length) existing.name = name;
+      if (existing.sex === 'Não informado' && sex !== 'Não informado') existing.sex = sex;
+      if (!existing.datesOrStatus && datesLine) existing.datesOrStatus = datesLine;
+      if (!existing.birthYear && birthYear) existing.birthYear = birthYear;
+      if (!existing.deathYear && deathYear) existing.deathYear = deathYear;
+      if (isLiving) existing.isLiving = true;
+      spouseIds.forEach(s => existing.spouseIds.add(s));
+      if (rect.height > 0) existing.yCoords.push(y);
     }
   }
 
-  const people = Array.from(byId.values());
+  // 3) Agrupa faixas de Y para estimar nível da geração (de baixo para cima na visualização Retrato)
+  const sortedY = [...yPositions].sort((a, b) => b - a);
+  const bands = [];
+  for (const y of sortedY) {
+    if (!bands.length || Math.abs(bands[bands.length - 1] - y) > 55) bands.push(y);
+  }
+  const getGen = (yCoords) => {
+    if (!yCoords.length || !bands.length) return '';
+    const refY = Math.max(...yCoords);
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    bands.forEach((b, i) => {
+      const d = Math.abs(b - refY);
+      if (d < bestDist) { bestDist = d; bestIdx = i; }
+    });
+    return bestIdx;
+  };
 
-  // Gera CSV
-  const headers = ['id', 'name', 'sex', 'datesOrStatus', 'singleName', 'noSpouseListed', 'flags', 'url'];
+  const people = Array.from(byId.values()).map(p => {
+    const words = p.name.split(/\s+/).filter(Boolean);
+    const singleName = words.length <= 1;
+    const spouseIds = Array.from(p.spouseIds).sort();
+    const noSpouseListed = spouseIds.length === 0;
+    const flags = [
+      ...(singleName ? ['nome_simples'] : []),
+      ...(noSpouseListed ? ['sem_conjuge_listado'] : [])
+    ];
+    return {
+      id: p.id,
+      name: p.name,
+      sex: p.sex,
+      datesOrStatus: p.datesOrStatus,
+      singleName,
+      noSpouseListed,
+      flags,
+      url: p.url,
+      spouseIds,
+      generation: getGen(p.yCoords),
+      birthYear: p.birthYear,
+      deathYear: p.deathYear,
+      isLiving: p.isLiving
+    };
+  }).sort((a, b) => (a.generation - b.generation) || a.name.localeCompare(b.name, 'pt-BR'));
+
+  // 4) Gera CSV e JSON
+  const headers = [
+    'id', 'name', 'sex', 'datesOrStatus', 'singleName', 'noSpouseListed', 'flags', 'url',
+    'spouseIds', 'generation', 'birthYear', 'deathYear', 'isLiving'
+  ];
   const csv = [
     headers.join(','),
     ...people.map(p => [
@@ -80,7 +146,12 @@
       esc(p.singleName),
       esc(p.noSpouseListed),
       esc(p.flags.join(' | ')),
-      esc(p.url)
+      esc(p.url),
+      esc(p.spouseIds.join(' | ')),
+      esc(p.generation),
+      esc(p.birthYear),
+      esc(p.deathYear),
+      esc(p.isLiving)
     ].join(','))
   ].join('\n');
 
@@ -110,8 +181,8 @@
     try { copy(jsonStr); } catch (_) {}
   }
 
-  console.table(people.map(({ id, name, sex, datesOrStatus, flags }) => ({
-    id, name, sex, datesOrStatus, flags: flags.join(', ')
+  console.table(people.map(({ id, name, generation, datesOrStatus, spouseIds, flags }) => ({
+    id, name, gen: generation, datesOrStatus, spouses: spouseIds.join(', '), flags: flags.join(', ')
   })));
-  console.log(`Total coletado: ${people.length} pessoas. Arquivos JSON e CSV baixados.`);
+  console.log(`Total coletado: ${people.length} pessoas únicas. Arquivos JSON e CSV baixados.`);
 })();
