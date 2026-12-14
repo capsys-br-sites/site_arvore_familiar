@@ -1,7 +1,7 @@
 {
-  "exportedAt": "2026-12-14T18:42:45.726Z",
+  "exportedAt": "2026-12-14T19:12:50.718Z",
   "sourceUrl": "https://www.familysearch.org/pt/tree/pedigree/portrait/G7LX-J3J",
-  "totalPeople": 63,
+  "totalPeople": 68,
   "people": [
     {
       "id": "G7LX-J3J",
@@ -194,7 +194,7 @@
       "id": "PXNM-JNQ",
       "name": "Izaltina marques de sousa",
       "sex": "Masculino",
-      "datesOrStatus": "1947–Viva",
+      "datesOrStatus": "1947–Falecido",
       "singleName": false,
       "noSpouseListed": true,
       "flags": [
@@ -205,7 +205,7 @@
       "generation": 2,
       "birthYear": "1947",
       "deathYear": "",
-      "isLiving": true
+      "isLiving": false
     },
     {
       "id": "PXF1-TSX",
@@ -670,6 +670,23 @@
       "isLiving": false
     },
     {
+      "id": "PXNM-H37",
+      "name": "Antonio Candido da Rosa",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": true,
+      "flags": [
+        "sem_conjuge_listado"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXNM-H37",
+      "spouseIds": [],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
       "id": "PXZJ-QDJ",
       "name": "Atanazio Pereira Lopes",
       "sex": "Masculino",
@@ -721,6 +738,40 @@
       "isLiving": false
     },
     {
+      "id": "GBJP-J2S",
+      "name": "Domingas Pereira Magalhães",
+      "sex": "Feminino",
+      "datesOrStatus": "–1970",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GBJP-J2S",
+      "spouseIds": [
+        "GBJR-JBD"
+      ],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "1970",
+      "isLiving": false
+    },
+    {
+      "id": "GBJR-JBD",
+      "name": "Joaquim Rosa",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": false,
+      "noSpouseListed": false,
+      "flags": [],
+      "url": "https://www.familysearch.org/pt/tree/person/GBJR-JBD",
+      "spouseIds": [
+        "GBJP-J2S"
+      ],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
       "id": "GMM4-826",
       "name": "José Cândido da Rosa",
       "sex": "Masculino",
@@ -748,6 +799,44 @@
       "url": "https://www.familysearch.org/pt/tree/person/GMM4-WWS",
       "spouseIds": [
         "GMM4-826"
+      ],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXNM-N1R",
+      "name": "Manel",
+      "sex": "Masculino",
+      "datesOrStatus": "Falecido",
+      "singleName": true,
+      "noSpouseListed": false,
+      "flags": [
+        "nome_simples"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXNM-N1R",
+      "spouseIds": [
+        "PXN9-SYJ"
+      ],
+      "generation": 4,
+      "birthYear": "",
+      "deathYear": "",
+      "isLiving": false
+    },
+    {
+      "id": "PXN9-SYJ",
+      "name": "Maria",
+      "sex": "Feminino",
+      "datesOrStatus": "Falecida",
+      "singleName": true,
+      "noSpouseListed": false,
+      "flags": [
+        "nome_simples"
+      ],
+      "url": "https://www.familysearch.org/pt/tree/person/PXN9-SYJ",
+      "spouseIds": [
+        "PXNM-N1R"
       ],
       "generation": 4,
       "birthYear": "",
